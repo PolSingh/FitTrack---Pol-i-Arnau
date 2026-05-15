@@ -21,6 +21,7 @@ class ExercisePickerActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityExercisePickerBinding
     private lateinit var adapter: ExercisePickerAdapter
+    // Filtres actuals seleccionats per l'usuari
     private var selectedMuscle = "Tots els músculs"
     private var selectedEquipment = "Tot Equipament"
     private var searchQuery = ""
@@ -39,6 +40,7 @@ class ExercisePickerActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
+        // Quan l'usuari tria un exercici, el retornem a l'Activity anterior via Intent
         adapter = ExercisePickerAdapter { exercise ->
             val result = Intent()
             result.putExtra("exercise", exercise)
@@ -50,6 +52,7 @@ class ExercisePickerActivity : AppCompatActivity() {
     }
 
     private fun setupSearch() {
+        // Actualitzem la llista cada cop que l'usuari escriu al camp de cerca
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 searchQuery = s.toString()
@@ -69,6 +72,7 @@ class ExercisePickerActivity : AppCompatActivity() {
         }
     }
 
+    // Mostrem un diàleg amb tots els grups musculars disponibles per filtrar
     private fun showMuscleFilter() {
         val muscles = ExerciseDatabase.muscles
         val builder = android.app.AlertDialog.Builder(this, R.style.FitTrackDialog)
@@ -81,6 +85,7 @@ class ExercisePickerActivity : AppCompatActivity() {
         builder.show()
     }
 
+    // Mostrem un diàleg amb tots els tipus d'equipament disponibles per filtrar
     private fun showEquipmentFilter() {
         val equipments = ExerciseDatabase.equipment
         val builder = android.app.AlertDialog.Builder(this, R.style.FitTrackDialog)
@@ -93,6 +98,7 @@ class ExercisePickerActivity : AppCompatActivity() {
         builder.show()
     }
 
+    // Aplica els tres filtres alhora: cerca de text, grup muscular i equipament
     private fun updateList() {
         val filtered = ExerciseDatabase.all.filter { ex ->
             val matchSearch = searchQuery.isEmpty() || ex.name.contains(searchQuery, ignoreCase = true)
@@ -110,6 +116,7 @@ class ExercisePickerAdapter(
 
     private var items = listOf<Exercise>()
 
+    // Substituïm la llista sencera i notifiquem al RecyclerView
     fun submitList(list: List<Exercise>) {
         items = list
         notifyDataSetChanged()
@@ -128,8 +135,9 @@ class ExercisePickerAdapter(
         val ex = items[position]
         holder.view.findViewById<TextView>(R.id.tvExName).text = ex.name
         holder.view.findViewById<TextView>(R.id.tvExMuscle).text = ex.muscle
-        // Avatar amb inicial
+        // Mostrem la inicial del nom com a avatar
         holder.view.findViewById<TextView>(R.id.tvExAvatar).text = ex.name.first().toString()
+        // Quan es fa clic retornem l'exercici seleccionat a l'Activity anterior
         holder.view.setOnClickListener { onSelect(ex) }
     }
 }

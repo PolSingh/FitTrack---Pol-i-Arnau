@@ -16,6 +16,7 @@ import com.fittrack.app.R
 import com.fittrack.app.databinding.ActivityWelcomeSliderBinding
 import com.fittrack.app.ui.home.HomeActivity
 
+// Data class que representa cada diapositiva del slider de benvinguda
 data class SlideData(
     val emoji: String,
     val title: String,
@@ -26,6 +27,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityWelcomeSliderBinding
 
+    // Llista de diapositives que es mostraran al slider d'introducció
     private val slides = listOf(
         SlideData("🏋️", "Entrena amb propòsit", "El teu programa personalitzat s'adapta al teu nivell, objectiu i equipament disponible."),
         SlideData("📈", "Sobrecàrrega progressiva", "El teu pes i reps augmenten automàticament a mesura que millorest. Ciència aplicada."),
@@ -33,6 +35,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
         SlideData("🎯", "Tu ets el programa", "FitTrack s'adapta a tu, no al revés. Canvia objectius quan vulguis.")
     )
 
+    // Llista de vistes que representen els punts indicadors de pàgina
     private lateinit var dotViews: List<View>
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +46,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
         val adapter = SlideAdapter(this, slides)
         binding.viewPager.adapter = adapter
 
+        // Creem un punt per cada diapositiva i el primer comença actiu
         dotViews = slides.mapIndexed { i, _ ->
             View(this).apply {
                 val size = if (i == 0) 24 else 16
@@ -57,6 +61,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
         binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 updateDots(position)
+                // A l'última diapositiva canviem el text del botó i amaguem el salt
                 val isLast = position == slides.size - 1
                 binding.btnContinue.text = if (isLast) "Comencem! 🚀" else "Continuar"
                 binding.btnSkip.visibility = if (isLast) View.GONE else View.VISIBLE
@@ -79,6 +84,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
 
     private fun updateDots(selected: Int) {
         dotViews.forEachIndexed { i, dot ->
+            // El punt seleccionat és més ample que els altres per indicar la pàgina activa
             val size = if (i == selected) 24 else 16
             val params = LinearLayout.LayoutParams(size.dpToPx(), 8.dpToPx())
             params.setMargins(4.dpToPx(), 0, 4.dpToPx(), 0)
@@ -92,6 +98,7 @@ class WelcomeSliderActivity : AppCompatActivity() {
         finish()
     }
 
+    // Extensió per convertir dp a píxels usant la densitat de la pantalla
     private fun Int.dpToPx(): Int = (this * resources.displayMetrics.density).toInt()
 }
 
@@ -110,6 +117,7 @@ class SlideFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Obtenim les dades de la diapositiva passades com a argument i les mostrem
         val data = arguments?.getSerializable("data") as? SlideData ?: return
         view.findViewById<TextView>(R.id.tvEmoji).text = data.emoji
         view.findViewById<TextView>(R.id.tvSlideTitle).text = data.title
@@ -117,6 +125,7 @@ class SlideFragment : Fragment() {
     }
 
     companion object {
+        // Crea una nova instància del fragment passant les dades de la diapositiva com a argument
         fun newInstance(data: SlideData) = SlideFragment().apply {
             arguments = Bundle().apply { putSerializable("data", data) }
         }

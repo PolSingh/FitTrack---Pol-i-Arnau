@@ -16,6 +16,7 @@ class AuthActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAuthBinding
     private val auth = FirebaseAuth.getInstance()
     private val db = FirebaseFirestore.getInstance()
+    // Variable per saber si estem en mode login o registre
     private var isLogin = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +26,7 @@ class AuthActivity : AppCompatActivity() {
 
         updateMode()
 
+        // Botó per canviar entre login i registre
         binding.btnToggleMode.setOnClickListener {
             isLogin = !isLogin
             updateMode()
@@ -33,16 +35,19 @@ class AuthActivity : AppCompatActivity() {
         binding.btnAction.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
             val pass = binding.etPassword.text.toString().trim()
+            // Comprovem que l'usuari ha omplert els dos camps abans de continuar
             if (email.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this, "Omple tots els camps", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            // Mostrem el loading i desactivem el botó per evitar que es premi dues vegades
             binding.progressBar.visibility = View.VISIBLE
             binding.btnAction.isEnabled = false
             if (isLogin) doLogin(email, pass) else doRegister(email, pass)
         }
     }
 
+    // Actualitza els textos de la pantalla segons si estem en mode login o registre
     private fun updateMode() {
         if (isLogin) {
             binding.tvTitle.text = "Benvingut de nou"
@@ -60,12 +65,14 @@ class AuthActivity : AppCompatActivity() {
     private fun doLogin(email: String, pass: String) {
         auth.signInWithEmailAndPassword(email, pass)
             .addOnSuccessListener {
-                // LOGIN: comprova si ja ha fet l'onboarding
+                // Login correcte: comprovem si l'usuari ja ha fet l'onboarding
+                // mirant si té el camp "username" al document de Firestore
                 val uid = auth.currentUser?.uid ?: return@addOnSuccessListener
                 db.collection("users").document(uid).get()
                     .addOnSuccessListener { doc ->
                         binding.progressBar.visibility = View.GONE
                         binding.btnAction.isEnabled = true
+                        // Si ja té username anem a Home, si no cal fer l'onboarding primer
                         if (doc.exists() && doc.getString("username") != null) {
                             startActivity(Intent(this, HomeActivity::class.java))
                         } else {
@@ -76,6 +83,7 @@ class AuthActivity : AppCompatActivity() {
                     .addOnFailureListener {
                         binding.progressBar.visibility = View.GONE
                         binding.btnAction.isEnabled = true
+                        // Si falla la consulta a Firestore enviem a onboarding per si de cas
                         startActivity(Intent(this, OnboardingActivity::class.java))
                         finish()
                     }
@@ -92,7 +100,8 @@ class AuthActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 val uid = auth.currentUser?.uid
 
-                // Pre-crea document d'usuari a Firestore
+                // Pre-creem el document de l'usuari a Firestore amb les dades bàsiques
+                // el username i la resta es completaran durant l'onboarding
                 if (uid != null) {
                     db.collection("users").document(uid).set(
                         mapOf(

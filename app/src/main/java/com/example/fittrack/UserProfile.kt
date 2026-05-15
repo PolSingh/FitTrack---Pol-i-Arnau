@@ -2,6 +2,7 @@ package com.fittrack.app.data.models
 
 import java.io.Serializable
 
+// Data class que representa el perfil complet d'un usuari de l'aplicació
 data class UserProfile(
     val uid: String = "",
     val username: String = "",
@@ -18,5 +19,6 @@ data class UserProfile(
     val gymType: String = "",         // "commercial", "garage", "home"
     val equipment: List<String> = emptyList(),
     val plan: String = "free",        // "free", "pro", "elite"
+    // Guardem la data de creació del perfil en mil·lisegons
     val createdAt: Long = System.currentTimeMillis()
 ) : Serializable

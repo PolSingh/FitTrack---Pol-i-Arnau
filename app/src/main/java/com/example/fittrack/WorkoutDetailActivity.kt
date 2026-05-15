@@ -24,6 +24,7 @@ import java.util.*
 class WorkoutDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityWorkoutDetailBinding
+    // Guardem els exercicis en format raw per poder-los reutilitzar a CreateRoutine
     private var rawExercises: List<Map<String, Any>> = emptyList()
     private var workoutName = ""
 
@@ -55,7 +56,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
     /** Obre CreateRoutineActivity pre-omplerta amb els exercicis d'aquest workout */
     private fun openCreateRoutineWithExercises() {
         if (rawExercises.isEmpty()) return
-        // Convertir el format del post a WorkoutExercise
+        // Convertim el format del post a la llista de WorkoutExercise que espera CreateRoutine
         val woExercises: MutableList<WorkoutExercise> = rawExercises.mapNotNull { ex ->
             val name   = ex["name"]   as? String ?: return@mapNotNull null
             val muscle = ex["muscle"] as? String ?: ""
@@ -73,6 +74,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
             )
         }.toMutableList()
 
+        // Passem els exercicis i el nom via variables estàtiques per evitar serialització
         CreateRoutineActivity.pendingExercises = woExercises
         CreateRoutineActivity.pendingName      = workoutName
         startActivity(Intent(this, CreateRoutineActivity::class.java))
@@ -94,7 +96,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
                 this.workoutName  = workoutName
                 val totalSets = rawExercises.sumOf { ex -> (ex["sets"] as? List<*>)?.size ?: 0 }
 
-                // Header
+                // Omplim la capçalera amb les dades del post
                 binding.tvDetailAvatar.text      = username.firstOrNull()?.uppercaseChar()?.toString() ?: "U"
                 binding.tvDetailUsername.text    = username
                 binding.tvDetailDate.text        = SimpleDateFormat(
@@ -117,7 +119,6 @@ class WorkoutDetailActivity : AppCompatActivity() {
                     addMuscleDivision(rawExercises)
                 }
 
-                // Label "Entrenament"
                 addSectionLabel(getString(R.string.section_training))
 
                 rawExercises.forEach { ex -> addExerciseBlock(ex) }
@@ -128,7 +129,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
     private fun addMuscleDivision(exercises: List<Map<String, Any>>) {
         val dp = resources.displayMetrics.density
 
-        // Comptar sets per muscle
+        // Comptem quantes sèries corresponen a cada grup muscular
         val muscleCount = mutableMapOf<String, Int>()
         exercises.forEach { ex ->
             val muscle = (ex["muscle"] as? String)?.ifBlank { null }
@@ -140,10 +141,9 @@ class WorkoutDetailActivity : AppCompatActivity() {
         val total = muscleCount.values.sum().coerceAtLeast(1)
         val sorted = muscleCount.entries.sortedByDescending { it.value }
 
-        // Label
         addSectionLabel("Divisi\u00f3 Muscular")
 
-        // Barres
+        // Dibuixem una barra de progrés per a cada grup muscular
         sorted.forEach { entry ->
             val pct = (entry.value * 100 / total)
 
@@ -187,7 +187,6 @@ class WorkoutDetailActivity : AppCompatActivity() {
             binding.containerExercises.addView(row)
         }
 
-        // Separador
         addDivider()
     }
 
@@ -223,10 +222,11 @@ class WorkoutDetailActivity : AppCompatActivity() {
     private fun addExerciseBlock(ex: Map<String, Any>) {
         val name    = ex["name"] as? String ?: return
         val sets    = ex["sets"] as? List<Map<String, Any>> ?: emptyList()
+        // Comprovem si alguna sèrie té pes per mostrar la columna de pes o no
         val hasPeso = sets.any { ((it["weight"] as? Number)?.toFloat() ?: 0f) > 0f }
         val dp      = resources.displayMetrics.density
 
-        // Capçalera exercici
+        // Capçalera de l'exercici amb avatar i nom
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity     = Gravity.CENTER_VERTICAL
@@ -252,7 +252,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
         header.addView(nameTv)
         binding.containerExercises.addView(header)
 
-        // Capçalera columnes
+        // Capçalera de les columnes de la taula de sèries
         val colHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding((16 * dp).toInt(), (4 * dp).toInt(), (16 * dp).toInt(), (4 * dp).toInt())
@@ -261,7 +261,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
         colHeader.addView(buildColHeader(if (hasPeso) "PES I REPS" else "REPS", 0.7f))
         binding.containerExercises.addView(colHeader)
 
-        // Files de sèries
+        // Afegim una fila per a cada sèrie alternant el color de fons
         sets.forEachIndexed { i, set ->
             val w    = (set["weight"] as? Number)?.toFloat() ?: 0f
             val reps = (set["reps"]   as? Number)?.toInt()   ?: 0
@@ -309,6 +309,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Afegeix una línia separadora entre blocs d'exercicis
     private fun addDivider() {
         val dp = resources.displayMetrics.density
         binding.containerExercises.addView(View(this).apply {

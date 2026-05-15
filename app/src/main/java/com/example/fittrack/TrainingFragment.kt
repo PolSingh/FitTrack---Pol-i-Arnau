@@ -45,6 +45,7 @@ class TrainingFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Comprova si hi ha entrenament actiu i si no en inicia un de buit
         binding.btnStartEmpty.setOnClickListener {
             checkActiveAndStart {
                 (requireActivity() as? com.fittrack.app.ui.home.HomeActivity)?.showAdThen {
@@ -87,17 +88,20 @@ class TrainingFragment : Fragment() {
         super.onResume()
         loadMyRoutines()
         updateMiniBar()
+        // Només engeguem el ticker si hi ha un entrenament actiu
         if (WorkoutManager.isActive) miniHandler.post(miniTicker)
     }
 
     override fun onPause() {
         super.onPause()
+        // Aturem el ticker per no consumir recursos en segon pla
         miniHandler.removeCallbacks(miniTicker)
     }
 
     private fun updateMiniBar() {
         if (!isAdded) return
         val active = WorkoutManager.isActive
+        // Mostrem o amaguem la mini barra segons si hi ha entrenament actiu
         binding.miniWorkoutBar.visibility = if (active) View.VISIBLE else View.GONE
         if (active) {
             val elapsed = WorkoutManager.formatElapsed()
@@ -157,6 +161,7 @@ class TrainingFragment : Fragment() {
             val intent = Intent(requireContext(), ActiveWorkoutActivity::class.java)
             intent.putExtra("routineId", routineId)
             intent.putExtra("routineName", name)
+            // Comprovem si hi ha entrenament actiu abans d'iniciar la rutina
             checkActiveAndStart {
                 (requireActivity() as? com.fittrack.app.ui.home.HomeActivity)?.showAdThen {
                     startActivity(intent)
@@ -178,6 +183,7 @@ class TrainingFragment : Fragment() {
                 val username = userDoc.getString("username")
                     ?: auth.currentUser?.email?.substringBefore("@") ?: "usuari"
 
+                // Creem el mapa amb les dades de la publicació al feed
                 val post = hashMapOf(
                     "userId"      to uid,
                     "username"    to username,
@@ -223,6 +229,7 @@ class TrainingFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // Alliberem el binding per evitar fuites de memòria
         _binding = null
     }
 }

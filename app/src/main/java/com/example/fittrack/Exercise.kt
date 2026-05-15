@@ -2,6 +2,8 @@ package com.fittrack.app.data.models
 
 import java.io.Serializable
 
+// Model que representa un exercici de la base de dades
+// Serializable permet passar-lo entre Activities amb Intent
 data class Exercise(
     val id: String = "",
     val name: String = "",
@@ -12,6 +14,8 @@ data class Exercise(
     val instructions: List<String> = emptyList()
 ) : Serializable
 
+// Model que representa una sèrie dins d'un exercici
+// Guardem el pes i les reps anteriors per mostrar-les com a referència
 data class WorkoutSet(
     val setNumber: Int = 1,
     var weightKg: Float = 0f,
@@ -21,12 +25,14 @@ data class WorkoutSet(
     var previousReps: Int = 0
 ) : Serializable
 
+// Model que agrupa un exercici amb les seves sèries i notes
 data class WorkoutExercise(
     val exercise: Exercise = Exercise(),
     val sets: MutableList<WorkoutSet> = mutableListOf(WorkoutSet()),
     var notes: String = ""
 ) : Serializable
 
+// Model que representa un entrenament complet guardat a Firestore
 data class Workout(
     val id: String = "",
     val userId: String = "",
@@ -42,7 +48,8 @@ data class Workout(
     val comments: Int = 0
 ) : Serializable
 
-// Exercicis hardcoded (en producció vindrien de Firestore)
+// Base de dades d'exercicis guardada directament al codi (hardcoded)
+// En una app real aquests dades vindrien de Firestore o d'una API
 object ExerciseDatabase {
     val all = listOf(
         Exercise("1", "Press de Banca", "Pit", "Barra", "", "", listOf("Estira't al banc pla, amb els peus ben recolzats a terra per estabilitat.", "Agafa la barra amb una separació lleugerament superior a l'amplada de les espatlles.", "Baixa la barra de forma controlada fins que toqui suaument la part inferior del pit.", "Empeny la barra cap amunt explosivament fins estirar els braços, sense bloquejar completament els colzes.")),
@@ -72,6 +79,7 @@ object ExerciseDatabase {
         Exercise("25", "Abdominals (Crunch)", "Core", "Pes corporal", "", "", listOf("Estira't de panxa enlaire, flexiona els genolls i planta els peus a terra fermament.", "Posa les mans als costats del cap o creuades al pit, evitant tirar del coll.", "Contrau l'abdomen per elevar només les espatlles i la part alta de l'esquena del terra.", "Baixa lentament resistint el moviment, sense deixar que les espatlles descansin totalment a terra abans de la següent repetició."))
     )
 
+    // Llistes per filtrar exercicis per grup muscular i equipament
     val muscles = listOf("Tots els músculs", "Pit", "Esquena", "Quàdriceps", "Isquiotibials", "Glutis", "Espatlles", "Bíceps", "Tríceps", "Core", "Panxells")
     val equipment = listOf("Tot Equipament", "Barra", "Mancuerna", "Màquina", "Pes corporal", "Barra de dominades")
 }

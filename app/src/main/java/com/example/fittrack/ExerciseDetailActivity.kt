@@ -27,9 +27,10 @@ class ExerciseDetailActivity : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
     private lateinit var exercise: Exercise
 
+    // Mode del gràfic: pes màxim, 1RM estimat o volum total per sessió
     private var chartMode = "maxWeight"  // maxWeight | oneRM | volume
 
-    // Dades carregades de Firestore
+    // Classe de dades local per guardar la info de cada sessió on s'ha fet aquest exercici
     private data class SessionData(
         val workoutName: String,
         val timestamp: Long,
@@ -54,22 +55,21 @@ class ExerciseDetailActivity : AppCompatActivity() {
             startActivity(android.content.Intent.createChooser(i, "Compartir"))
         }
 
-        // ─── Setup bàsic ───
+        // Omplim les dades bàsiques de l'exercici a la pantalla
         binding.tvExerciseName.text       = exercise.name
         binding.tvExerciseNameDetail.text = exercise.name
         binding.tvExerciseMuscle.text     = "Primari: ${exercise.muscle}"
-        
-        // Carregar imatge/miniatura amb Glide (si n'hi ha)
+
+        // Carreguem la imatge de l'exercici amb Glide si en té
         if (exercise.imageUrl.isNotEmpty()) {
             com.bumptech.glide.Glide.with(this)
                 .load(exercise.imageUrl)
                 .into(binding.ivExerciseVideo)
         }
-        
-        // Fer clic al botó de vídeo
+
+        // Botó de vídeo: si l'exercici té URL de vídeo l'obrim en un reproductor extern
         binding.ivPlayVideo.setOnClickListener {
             if (exercise.videoUrl.isNotEmpty()) {
-                // Si tens URL, obre el vídeo en un reproductor extern (o a la pròpia app si utilitzes ExoPlayer)
                 val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(exercise.videoUrl))
                 intent.setDataAndType(android.net.Uri.parse(exercise.videoUrl), "video/mp4")
                 try {
@@ -82,7 +82,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
             }
         }
 
-        // ─── Indicacions ───
+        // Afegim cada pas de les instruccions com un TextView al contenidor
         exercise.instructions.forEachIndexed { i, step ->
             val dp = resources.displayMetrics.density
             val tv = TextView(this).apply {
@@ -94,12 +94,10 @@ class ExerciseDetailActivity : AppCompatActivity() {
             binding.containerInstructions.addView(tv)
         }
 
-        // ─── Tabs ───
+        // Funció local per canviar entre les pestanyes Resum / Historial / Indicacions
         fun selectTab(tab: String) {
             val activeColor   = getColor(R.color.ft_accent)
             val inactiveColor = getColor(R.color.ft_muted)
-            val activeBg      = R.drawable.bg_tab_active
-            val inactiveBg    = android.R.color.transparent
 
             binding.tabResum.setTextColor(       if (tab == "resum")       activeColor else inactiveColor)
             binding.tabHistorial.setTextColor(   if (tab == "historial")   activeColor else inactiveColor)
@@ -117,7 +115,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
         binding.tabHistorial.setOnClickListener   { selectTab("historial") }
         binding.tabIndicacions.setOnClickListener { selectTab("indicacions") }
 
-        // ─── Chart tabs ───
+        // Funció local per canviar el mode del gràfic i actualitzar els colors dels botons
         fun selectChartTab(mode: String) {
             chartMode = mode
             val acc  = getColor(R.color.ft_accent)
@@ -136,7 +134,6 @@ class ExerciseDetailActivity : AppCompatActivity() {
         binding.chartTabOneRM.setOnClickListener     { selectChartTab("oneRM") }
         binding.chartTabVolume.setOnClickListener    { selectChartTab("volume") }
 
-        // Historial RecyclerView
         binding.rvHistorial.layoutManager = LinearLayoutManager(this)
 
         loadData()
@@ -144,6 +141,8 @@ class ExerciseDetailActivity : AppCompatActivity() {
 
     private fun loadData() {
         val uid = auth.currentUser?.uid ?: return
+        // Carreguem tots els entrenaments de l'usuari ordenats per data
+        // i filtrem les sessions on s'ha fet aquest exercici concret
         db.collection("workouts").whereEqualTo("userId", uid)
             .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.ASCENDING)
             .get()
@@ -176,6 +175,8 @@ class ExerciseDetailActivity : AppCompatActivity() {
             }
     }
 
+    // Calcula els millors registres de l'usuari per a aquest exercici
+    // 1RM estimat: fórmula de Epley → kg × (1 + reps/30)
     private fun computeRecords() {
         var maxWeight   = 0f
         var best1RM     = 0f
@@ -194,15 +195,16 @@ class ExerciseDetailActivity : AppCompatActivity() {
             }
         }
 
-        if (maxWeight > 0)  binding.tvRecordMaxWeight.text   = "${"%.1f".format(maxWeight)} kg"
-        if (best1RM > 0)    binding.tvRecord1RM.text         = "${"%.1f".format(best1RM)} kg"
-        if (bestSetVol > 0) binding.tvRecordBestSet.text     = "${"%.1f".format(bestSetKg)} kg × $bestSetReps"
-        if (totalVolBest > 0) binding.tvRecordTotalVolume.text = "${"%.0f".format(totalVolBest)} kg"
+        if (maxWeight > 0)    binding.tvRecordMaxWeight.text    = "${"%.1f".format(maxWeight)} kg"
+        if (best1RM > 0)      binding.tvRecord1RM.text          = "${"%.1f".format(best1RM)} kg"
+        if (bestSetVol > 0)   binding.tvRecordBestSet.text      = "${"%.1f".format(bestSetKg)} kg × $bestSetReps"
+        if (totalVolBest > 0) binding.tvRecordTotalVolume.text  = "${"%.0f".format(totalVolBest)} kg"
 
         val lastVol = sessions.lastOrNull()?.sets?.sumOf { (it.first * it.second).toDouble() }?.toFloat() ?: 0f
         if (lastVol > 0) binding.tvCurrentVolume.text = "${"%.0f".format(lastVol)} kg (Última sessió)"
     }
 
+    // Envia al gràfic el valor corresponent al mode seleccionat per a cada sessió
     private fun refreshChart() {
         val data = sessions.map { s ->
             when (chartMode) {
@@ -216,10 +218,12 @@ class ExerciseDetailActivity : AppCompatActivity() {
     }
 
     private fun refreshHistorial() {
+        // Mostrem les sessions de més recent a més antiga (reversed)
         binding.rvHistorial.adapter = HistorialAdapter(sessions.reversed())
     }
 
-    // ─── Historial Adapter ───────────────────────────────────────────────────
+    // Adapter per mostrar l'historial de sessions de l'exercici
+    // Construïm cada fila completament per codi, sense XML
     private inner class HistorialAdapter(
         private val data: List<SessionData>
     ) : RecyclerView.Adapter<HistorialAdapter.VH>() {
@@ -245,7 +249,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
             val s  = data[position]
             holder.root.removeAllViews()
 
-            // Header: nom + data
+            // Fila superior: nom de l'entrenament i fletxa
             val headerRow = LinearLayout(holder.root.context).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -264,7 +268,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             }
 
-            // Exercici avatar
+            // Avatar de l'exercici amb la inicial del nom
             val exRow = LinearLayout(holder.root.context).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
@@ -285,7 +289,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
             }
             exRow.addView(tvAvatar); exRow.addView(tvExName)
 
-            // Capçalera de sèries
+            // Capçalera de la taula de sèries
             val headerSets = LinearLayout(holder.root.context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
@@ -301,13 +305,13 @@ class ExerciseDetailActivity : AppCompatActivity() {
             }
             headerSets.addView(tvHSerie); headerSets.addView(tvHPeso)
 
-            // Files de sèries
             headerRow.addView(tvName); headerRow.addView(tvChev)
             holder.root.addView(headerRow)
             holder.root.addView(tvDate)
             holder.root.addView(exRow)
             holder.root.addView(headerSets)
 
+            // Una fila per cada sèrie de la sessió
             s.sets.forEachIndexed { i, (kg, reps) ->
                 val setRow = LinearLayout(holder.root.context).apply {
                     orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
@@ -326,7 +330,7 @@ class ExerciseDetailActivity : AppCompatActivity() {
                 holder.root.addView(setRow)
             }
 
-            // Divisor
+            // Línia separadora entre sessions
             val divider = View(holder.root.context).apply {
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1).apply {
                     topMargin = (8 * dp).toInt()

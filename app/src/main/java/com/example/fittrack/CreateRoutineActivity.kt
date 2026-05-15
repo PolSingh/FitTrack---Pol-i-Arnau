@@ -28,7 +28,7 @@ class CreateRoutineActivity : AppCompatActivity() {
 
     companion object {
         const val REQUEST_EXERCISE = 2001
-        /** Exercicis pre-omplerts des de WorkoutDetailActivity (copiar entrenament) */
+        // Variables estàtiques per rebre exercicis pre-omplerts quan es copia un entrenament
         var pendingExercises: MutableList<WorkoutExercise>? = null
         var pendingName: String = ""
     }
@@ -48,7 +48,8 @@ class CreateRoutineActivity : AppCompatActivity() {
             startActivityForResult(Intent(this, ExercisePickerActivity::class.java), REQUEST_EXERCISE)
         }
 
-        // Pre-omplir des de "Copiar entrenament" o "Guardar com a rutina"
+        // Si venim de "Copiar entrenament", pre-omplim la llista i el nom amb les dades rebudes
+        // Un cop llegits, netegem les variables estàtiques per evitar que es reutilitzin
         pendingExercises?.let { pending ->
             workoutExercises.addAll(pending)
             if (pendingName.isNotEmpty()) binding.etRoutineName.setText(pendingName)
@@ -63,6 +64,7 @@ class CreateRoutineActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_EXERCISE && resultCode == Activity.RESULT_OK) {
             val ex = data?.getSerializableExtra("exercise") as? Exercise ?: return
+            // Evitem duplicats: només afegim l'exercici si no existeix ja a la llista
             if (!workoutExercises.any { it.exercise.id == ex.id }) {
                 workoutExercises.add(WorkoutExercise(
                     exercise = ex,
@@ -74,6 +76,7 @@ class CreateRoutineActivity : AppCompatActivity() {
         }
     }
 
+    // Mostra o amaga l'estat buit segons si hi ha exercicis o no
     private fun updateEmpty() {
         val empty = workoutExercises.isEmpty()
         binding.emptyState?.visibility  = if (empty) View.VISIBLE else View.GONE
@@ -91,7 +94,7 @@ class CreateRoutineActivity : AppCompatActivity() {
 
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
 
-        // Guarda la llista detallada amb sets/kg/reps
+        // Convertim els exercicis al format que espera Firestore (format nou amb sets detallats)
         val exercisesData = workoutExercises.map { we ->
             mapOf(
                 "id"       to we.exercise.id,
@@ -104,15 +107,17 @@ class CreateRoutineActivity : AppCompatActivity() {
             )
         }
 
+        // Guardem també exerciseNames i exerciseIds per compatibilitat amb el format antic
         val data = hashMapOf(
             "userId"        to uid,
             "name"          to name,
             "exerciseNames" to workoutExercises.map { it.exercise.name },
             "exerciseIds"   to workoutExercises.map { it.exercise.id },
-            "exercises"     to exercisesData,       // format nou amb sets
+            "exercises"     to exercisesData,
             "createdAt"     to System.currentTimeMillis()
         )
 
+        // Desactivem el botó mentre es guarda per evitar dobles clics
         binding.btnSave.isEnabled = false
         FirebaseFirestore.getInstance().collection("routines").add(data)
             .addOnSuccessListener {
@@ -147,7 +152,7 @@ class RoutineExerciseAdapter(
         v.findViewById<TextView>(R.id.tvAvatar).text  = we.exercise.name.firstOrNull()?.uppercaseChar()?.toString() ?: "E"
         v.findViewById<TextView>(R.id.tvExName).text  = we.exercise.name
 
-        // Menú ⋮ → Eliminar exercici
+        // Menú de tres punts per eliminar l'exercici de la rutina
         v.findViewById<ImageButton>(R.id.btnMore).setOnClickListener {
             AlertDialog.Builder(v.context, R.style.FitTrackDialog)
                 .setTitle(we.exercise.name)
@@ -160,17 +165,18 @@ class RoutineExerciseAdapter(
 
         val containerSets = v.findViewById<LinearLayout>(R.id.containerRoutineSets)
 
+        // Funció local que repinta totes les files de sèries de l'exercici
         fun refreshSets() {
             containerSets.removeAllViews()
             we.sets.forEachIndexed { i, set ->
-                // Fila de sèrie: num | — | kg | reps | borrar
+                // Cada fila de sèrie: número | espai | kg | reps | botó eliminar
                 val row = LinearLayout(v.context).apply {
                     orientation = LinearLayout.HORIZONTAL
                     gravity     = Gravity.CENTER_VERTICAL
                     setPadding((8 * dp).toInt(), (4 * dp).toInt(), (8 * dp).toInt(), (4 * dp).toInt())
                 }
 
-                // Núm sèrie
+                // Número de la sèrie
                 val tvNum = TextView(v.context).apply {
                     text      = (i + 1).toString()
                     textSize  = 14f
@@ -179,12 +185,11 @@ class RoutineExerciseAdapter(
                     layoutParams = LinearLayout.LayoutParams((36 * dp).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
                 }
 
-                // Espai buit central
                 val spacer = View(v.context).apply {
                     layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
                 }
 
-                // KG input
+                // Camp per introduir el pes en kg
                 val etKg = EditText(v.context).apply {
                     hint      = "-"
                     textSize  = 14f
@@ -195,10 +200,11 @@ class RoutineExerciseAdapter(
                     background = null
                     if (set.weightKg > 0) setText(set.weightKg.toString())
                     layoutParams = LinearLayout.LayoutParams((72 * dp).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
+                    // Guardem el valor quan l'usuari surt del camp
                     setOnFocusChangeListener { _, _ -> set.weightKg = text.toString().toFloatOrNull() ?: 0f }
                 }
 
-                // REPS input
+                // Camp per introduir les repeticions
                 val etReps = EditText(v.context).apply {
                     hint      = "-"
                     textSize  = 14f
@@ -212,7 +218,7 @@ class RoutineExerciseAdapter(
                     setOnFocusChangeListener { _, _ -> set.reps = text.toString().toIntOrNull() ?: 0 }
                 }
 
-                // Botó eliminar sèrie
+                // Botó per eliminar la sèrie, però sempre en deixem com a mínim una
                 val btnDel = ImageButton(v.context).apply {
                     setImageResource(R.drawable.ic_delete)
                     background = null
@@ -233,6 +239,7 @@ class RoutineExerciseAdapter(
 
         refreshSets()
 
+        // Botó per afegir una sèrie nova al final de la llista
         v.findViewById<Button>(R.id.btnAddRoutineSet).setOnClickListener {
             we.sets.add(WorkoutSet(setNumber = we.sets.size + 1))
             refreshSets()

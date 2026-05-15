@@ -40,8 +40,10 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         setupAdapter()
 
+        // Comprovem si ja hi havia un entrenament en marxa (per exemple si l'usuari havia minimitzat l'app)
+        // Si és així, recuperem els exercicis i el nom que teníem guardats al WorkoutManager
+        // Si no, comencem un entrenament nou des de zero
         if (WorkoutManager.isActive) {
-            // Reprendre un entrenament minimitzat
             exercises.addAll(WorkoutManager.exercises)
             adapter.notifyDataSetChanged()
             if (exercises.isNotEmpty()) {
@@ -50,7 +52,6 @@ class ActiveWorkoutActivity : AppCompatActivity() {
             }
             binding.tvWorkoutTitle.text = WorkoutManager.workoutName
         } else {
-            // Entrenament nou
             val routineId   = intent.getStringExtra("routineId")
             val routineName = intent.getStringExtra("routineName") ?: "Entreno"
             binding.tvWorkoutTitle.text = routineName
@@ -60,23 +61,26 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         startTimer()
 
+        // Botó per afegir un exercici nou: obre ExercisePickerActivity i esperem el resultat
         binding.btnAddExercise.setOnClickListener {
             startActivityForResult(Intent(this, ExercisePickerActivity::class.java), REQUEST_EXERCISE)
         }
 
         binding.btnFinish.setOnClickListener { showFinishDialog() }
 
-        // ↓ Minimitzar: guarda l'estat i tanca l'Activity (el timer continua via WorkoutManager)
+        // Botó minimitzar: guardem l'estat actual al WorkoutManager i tanquem l'Activity
+        // L'entrenament continua corrent per dins (el timer no s'atura)
         binding.btnDown.setOnClickListener {
             WorkoutManager.exercises = exercises
             finish()
         }
 
-        // ⏱ Obrir temporizador de descans
+        // Botó per obrir el temporitzador de descans entre sèries
         binding.btnTimer.setOnClickListener {
             RestTimerSheet().show(supportFragmentManager, "restTimer")
         }
 
+        // Botó descartar: demanem confirmació abans per evitar perdre dades per accident
         binding.btnDiscard.setOnClickListener {
             AlertDialog.Builder(this, R.style.FitTrackDialog)
                 .setTitle("Descartar entrenament")
@@ -91,17 +95,19 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         }
     }
 
-    /** Carrega tots els exercicis d'una rutina i pre-omple els sets guardats */
+    /** Carrega els exercicis d'una rutina des de Firestore.
+     *  Gestiona dos formats: el nou (amb sets detallats) i l'antic (només noms),
+     *  per mantenir compatibilitat amb dades antigues de la base de dades */
     private fun loadRoutineExercises(routineId: String) {
         val db = FirebaseFirestore.getInstance()
         db.collection("routines").document(routineId).get()
             .addOnSuccessListener { doc ->
                 exercises.clear()
 
-                // Format nou: llista d'exercicis amb sets detallats
                 val exList = (doc.get("exercises") as? List<*>)?.mapNotNull { it as? Map<*, *> }
 
                 if (!exList.isNullOrEmpty()) {
+                    // Format nou: cada exercici té els seus sets amb pes i repeticions guardats
                     exList.forEach { exMap ->
                         val ex = com.fittrack.app.data.models.Exercise(
                             id       = exMap["id"]       as? String ?: "",
@@ -110,6 +116,8 @@ class ActiveWorkoutActivity : AppCompatActivity() {
                             imageUrl = exMap["imageUrl"] as? String ?: ""
                         )
                         val rawSets = (exMap["sets"] as? List<*>)?.mapNotNull { it as? Map<*, *> } ?: emptyList()
+
+                        // Si l'exercici no té sets guardats, en creem un de buit per defecte
                         val sets: MutableList<com.fittrack.app.data.models.WorkoutSet> =
                             if (rawSets.isEmpty()) {
                                 mutableListOf(com.fittrack.app.data.models.WorkoutSet(setNumber = 1))
@@ -125,7 +133,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
                         exercises.add(com.fittrack.app.data.models.WorkoutExercise(exercise = ex, sets = sets))
                     }
                 } else {
-                    // Format antic: nom + ids sense sets
+                    // Format antic: només tenim llistes de noms i ids sense informació de sets
                     val names = (doc.get("exerciseNames") as? List<*>)?.mapNotNull { it as? String } ?: return@addOnSuccessListener
                     val ids   = (doc.get("exerciseIds")   as? List<*>)?.mapNotNull { it as? String } ?: List(names.size) { "" }
                     names.forEachIndexed { i, name ->
@@ -164,6 +172,8 @@ class ActiveWorkoutActivity : AppCompatActivity() {
     }
 
     private fun startTimer() {
+        // Creem un Runnable que s'executa cada segon per actualitzar el cronòmetre a la pantalla
+        // Fem servir el Handler per llançar-lo al fil principal (UI thread), si no l'app petaria
         val timerRunnable = object : Runnable {
             override fun run() {
                 val elapsed = WorkoutManager.elapsedSeconds()
@@ -178,6 +188,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         handler.post(timerRunnable)
     }
 
+    // Recalcula el volum total i les sèries completades cada cop que l'usuari marca o canvia un set
     private fun updateStats() {
         totalVolumeKg = 0f
         totalSets = 0
@@ -196,6 +207,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        // Quan tornem de l'ExercisePickerActivity afegim l'exercici escollit a la llista
         if (requestCode == REQUEST_EXERCISE && resultCode == Activity.RESULT_OK) {
             val exercise = data?.getSerializableExtra("exercise") as? Exercise ?: return
             exercises.add(WorkoutExercise(exercise = exercise, sets = mutableListOf(WorkoutSet(setNumber = 1))))
@@ -216,7 +228,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         val completedSets = exercises.sumOf { it.sets.count { s -> s.completed } }
 
-        // Recomanació final basada en el volum
+        // Generem una recomanació personalitzada segons el volum total fet
         val recommendation = when {
             completedSets == 0 -> "No has completat cap sèrie. Intenta-ho de nou!"
             totalVol > 5000 -> "Excel·lent sessió! Descansa bé i considera augmentar el pes la propera vegada."
@@ -243,6 +255,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: run { finish(); return }
         val db  = FirebaseFirestore.getInstance()
 
+        // Convertim la llista d'exercicis a un format que Firestore pugui guardar (Map)
         val exercisesData = exercises.map { we ->
             mapOf(
                 "name"   to we.exercise.name,
@@ -262,12 +275,13 @@ class ActiveWorkoutActivity : AppCompatActivity() {
             "exercises"       to exercisesData
         )
 
+        // Guardem l'entrenament a Firestore i actualitzem el comptador d'entrenaments de l'usuari
         db.collection("workouts").add(workoutData)
             .addOnSuccessListener { workoutRef ->
                 db.collection("users").document(uid)
                     .update("workoutCount", com.google.firebase.firestore.FieldValue.increment(1))
 
-                // Obrir SaveWorkoutActivity (foto + descripció + visibilitat)
+                // Un cop guardat, anem a SaveWorkoutActivity perquè l'usuari pugui afegir foto i descripció
                 val wName = intent.getStringExtra("routineName") ?: "Entrenament"
                 val saveIntent = Intent(this, SaveWorkoutActivity::class.java).apply {
                     putExtra("workoutId",    workoutRef.id)
@@ -288,15 +302,17 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        // Molt important: cancel·lem el Handler quan tanquem l'Activity
+        // si no ho fem, el timer seguiria intentant actualitzar una pantalla que ja no existeix
         handler.removeCallbacksAndMessages(null)
     }
 }
 
 class ActiveWorkoutAdapter(
     private val exercises: MutableList<WorkoutExercise>,
-    private val onSetChanged:    () -> Unit,
+    private val onSetChanged:     () -> Unit,
     private val onDeleteExercise: (Int) -> Unit,
-    private val onAddExercise:   () -> Unit
+    private val onAddExercise:    () -> Unit
 ) : RecyclerView.Adapter<ActiveWorkoutAdapter.VH>() {
 
     inner class VH(val view: View) : RecyclerView.ViewHolder(view)
@@ -315,7 +331,7 @@ class ActiveWorkoutAdapter(
         v.findViewById<TextView>(R.id.tvExName).text   = we.exercise.name
         v.findViewById<TextView>(R.id.tvExMuscle).text = we.exercise.muscle
 
-        // Botó ⋮ → Eliminar exercici
+        // Menú de tres punts: de moment només permet eliminar l'exercici
         v.findViewById<ImageButton>(R.id.btnExerciseMore).setOnClickListener {
             android.app.AlertDialog.Builder(v.context, R.style.FitTrackDialog)
                 .setTitle(we.exercise.name)
@@ -327,6 +343,7 @@ class ActiveWorkoutAdapter(
         val tvAvatar   = v.findViewById<android.widget.TextView>(R.id.tvAvatar)
         val ivExercise = v.findViewById<android.widget.ImageView>(R.id.ivExerciseImage)
 
+        // Si l'exercici té imatge la carreguem amb Glide, si no mostrem la inicial del nom
         if (we.exercise.imageUrl.isNotEmpty()) {
             tvAvatar.visibility   = android.view.View.GONE
             ivExercise.visibility = android.view.View.VISIBLE
@@ -342,6 +359,8 @@ class ActiveWorkoutAdapter(
 
         val containerSets = v.findViewById<LinearLayout>(R.id.containerSets)
 
+        // Funció local que repinta totes les files de sèries de l'exercici
+        // La cridem cada cop que s'afegeix, elimina o modifica una sèrie
         fun refreshSets() {
             containerSets.removeAllViews()
             we.sets.forEachIndexed { i, set ->
@@ -357,14 +376,18 @@ class ActiveWorkoutAdapter(
                 etReps.setText(if (set.reps > 0) set.reps.toString() else "")
                 cbDone.isChecked = set.completed
 
+                // Guardem el pes quan l'usuari surt del camp de text
                 etWeight.setOnFocusChangeListener { _, _ ->
                     set.weightKg = etWeight.text.toString().toFloatOrNull() ?: 0f
                     onSetChanged()
                 }
+                // Guardem les reps quan l'usuari surt del camp de text
                 etReps.setOnFocusChangeListener { _, _ ->
                     set.reps = etReps.text.toString().toIntOrNull() ?: 0
                     onSetChanged()
                 }
+                // Quan marquem la sèrie com a completada, també llegim el pes i les reps del moment
+                // i posem la fila mig transparent per indicar visualment que ja està feta
                 cbDone.setOnCheckedChangeListener { _, checked ->
                     set.completed = checked
                     set.weightKg  = etWeight.text.toString().toFloatOrNull() ?: 0f
@@ -372,7 +395,7 @@ class ActiveWorkoutAdapter(
                     setView.alpha = if (checked) 0.6f else 1f
                     onSetChanged()
                 }
-                // Eliminar sèrie
+                // Eliminem la sèrie però mai deixem l'exercici sense cap sèrie (mínim 1)
                 btnDel.setOnClickListener {
                     if (we.sets.size > 1) {
                         we.sets.removeAt(i)
@@ -387,6 +410,7 @@ class ActiveWorkoutAdapter(
 
         refreshSets()
 
+        // Botó per afegir una sèrie nova al final de la llista
         v.findViewById<Button>(R.id.btnAddSet).setOnClickListener {
             we.sets.add(WorkoutSet(setNumber = we.sets.size + 1))
             refreshSets()

@@ -19,12 +19,14 @@ class StepPersonalDataFragment : BaseStepFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        // Inflem el layout d'aquest fragment i el retornem
         return inflater.inflate(R.layout.fragment_step_personal_data, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Obtenim les referències als elements del layout
         val etUsername  = view.findViewById<TextInputEditText>(R.id.etUsername)
         val tvBirthDate = view.findViewById<TextView>(R.id.tvBirthDate)
         val etWeight    = view.findViewById<TextInputEditText>(R.id.etWeight)
@@ -37,6 +39,7 @@ class StepPersonalDataFragment : BaseStepFragment() {
             DatePickerDialog(
                 requireContext(),
                 { _, year, month, day ->
+                    // Formatem la data seleccionada i l'assignem al TextView i al ViewModel
                     val dateStr = "$day/${month + 1}/$year"
                     tvBirthDate.text = dateStr
                     viewModel.updateBirthDate(dateStr)
@@ -48,6 +51,7 @@ class StepPersonalDataFragment : BaseStepFragment() {
         }
 
         btnContinue.setOnClickListener {
+            // Agafem els valors dels camps i els netegem d'espais
             val username = etUsername.text.toString().trim()
             val weightStr = etWeight.text.toString().trim()
             val heightStr = etHeight.text.toString().trim()
@@ -62,11 +66,13 @@ class StepPersonalDataFragment : BaseStepFragment() {
                 Toast.makeText(requireContext(), "Selecciona la teva data de naixement", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            // Convertim el pes a Float i comprovem que estigui dins del rang vàlid
             val weight = weightStr.toFloatOrNull()
             if (weight == null || weight < 20f || weight > 300f) {
                 Toast.makeText(requireContext(), "Introdueix un pes vàlid (20-300 kg)", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            // Convertim l'alçada a Float i comprovem que estigui dins del rang vàlid
             val height = heightStr.toFloatOrNull()
             if (height == null || height < 100f || height > 250f) {
                 Toast.makeText(requireContext(), "Introdueix una alçada vàlida (100-250 cm)", Toast.LENGTH_SHORT).show()
@@ -78,6 +84,7 @@ class StepPersonalDataFragment : BaseStepFragment() {
             viewModel.updateWeight(weight)
             viewModel.updateHeight(height)
 
+            // Passem al següent pas de l'onboarding
             goNext()
         }
     }

@@ -33,7 +33,9 @@ class UserProfileActivity : AppCompatActivity() {
 
     private var targetUserId   = ""
     private var targetUsername = ""
+    // Indica si l'usuari autenticat ja segueix el perfil que s'està visitant
     private var isFollowing    = false
+    // Conjunt amb els ids dels posts que l'usuari actual ja ha donat like
     private val myLikedPostIds = mutableSetOf<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +43,7 @@ class UserProfileActivity : AppCompatActivity() {
         binding = ActivityUserProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Obtenim les dades de l'usuari a visitar passades per l'intent
         targetUserId   = intent.getStringExtra("userId")   ?: ""
         targetUsername = intent.getStringExtra("username") ?: "usuari"
 
@@ -67,6 +70,7 @@ class UserProfileActivity : AppCompatActivity() {
 
     private fun loadMyLikes() {
         val myUid = auth.currentUser?.uid ?: return
+        // Carreguem els likes de l'usuari actual per saber quins posts ja ha votat
         db.collection("likes").whereEqualTo("userId", myUid).get()
             .addOnSuccessListener { docs -> docs.forEach { myLikedPostIds.add(it.getString("postId") ?: "") } }
     }
@@ -75,6 +79,7 @@ class UserProfileActivity : AppCompatActivity() {
         val myUid = auth.currentUser?.uid ?: return
         val notifyRef = db.collection("users").document(myUid)
             .collection("notify_users").document(targetUserId)
+        // Comprovem si ja estem notificant aquest usuari per mostrar l'opció correcta
         notifyRef.get().addOnSuccessListener { doc ->
             val isNotifying = doc.exists()
             val options = if (isNotifying)
@@ -128,11 +133,13 @@ class UserProfileActivity : AppCompatActivity() {
                     binding.tvWebsite.visibility = View.GONE
                 }
 
+                // Si l'usuari té foto de perfil la carreguem amb Glide en format circular
                 if (photoUrl.isNotEmpty()) {
                     binding.ivPhoto.visibility  = View.VISIBLE
                     binding.tvAvatar.visibility = View.GONE
                     if (photoUrl.startsWith("data:image")) {
                         try {
+                            // La foto pot estar en base64, la decodifiquem a Bitmap
                             val base64Data = photoUrl.substringAfter(",")
                             val bytes = android.util.Base64.decode(base64Data, android.util.Base64.DEFAULT)
                             val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
@@ -162,6 +169,7 @@ class UserProfileActivity : AppCompatActivity() {
                 binding.containerRoutines.removeAllViews()
                 val dp = resources.displayMetrics.density
 
+                // Ordenem les rutines per data de creació, la més recent primer
                 val sorted = docs.documents.sortedByDescending { it.getLong("createdAt") ?: 0L }
 
                 sorted.forEach { doc ->
@@ -207,6 +215,7 @@ class UserProfileActivity : AppCompatActivity() {
                                 topMargin = (16 * dp).toInt()
                                 leftMargin = (12 * dp).toInt()
                             }
+                            // Mostrem les primeres 3 paraules del nom en majúscules com a imatge de la rutina
                             text = name.split(" ").take(3).joinToString("\n").uppercase()
                             setTextColor(resources.getColor(R.color.ft_accent, null))
                             textSize = 18f
@@ -232,7 +241,6 @@ class UserProfileActivity : AppCompatActivity() {
                     linearLayout.addView(frameLayout)
                     linearLayout.addView(titleContainer)
                     card.addView(linearLayout)
-                    
                     binding.containerRoutines.addView(card)
                 }
             }
@@ -252,12 +260,14 @@ class UserProfileActivity : AppCompatActivity() {
                 docs.filter { (it.getLong("timestamp") ?: 0L) >= weekAgo }
                     .forEach { doc ->
                         cal.timeInMillis = doc.getLong("timestamp") ?: 0L
+                        // Convertim el dia de la setmana de Java (dg=1) al nostre ordre (dl=0)
                         val dayOfWeek = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7  // 0=Dl
                         val mins = ((doc.getLong("durationSeconds") ?: 0L) / 60).toInt()
                         minutesByDay[dayOfWeek] += mins
                     }
                 val totalMins  = minutesByDay.sum()
                 val totalHours = totalMins / 60
+                // Mostrem hores si supera 1h, si no mostrem minuts
                 binding.tvWeeklyHours.text = if (totalHours > 0) "${totalHours}h" else "${totalMins}min"
                 drawBarChart(minutesByDay)
             }
@@ -266,6 +276,7 @@ class UserProfileActivity : AppCompatActivity() {
     private fun drawBarChart(minutesByDay: IntArray) {
         binding.containerBarChart.removeAllViews()
         val dp   = resources.displayMetrics.density
+        // Agafem el valor màxim per calcular les altures proporcionals de les barres
         val maxV = minutesByDay.maxOrNull()?.coerceAtLeast(1) ?: 1
         val days = listOf("Dl", "Dm", "Dc", "Dj", "Dv", "Ds", "Dg")
 
@@ -276,7 +287,6 @@ class UserProfileActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
             }
 
-            // Bar
             val barHeightPct = if (maxV > 0) mins.toFloat() / maxV else 0f
             val barMaxH = (80 * dp).toInt()
             val barH    = (barMaxH * barHeightPct).toInt().coerceAtLeast(if (mins > 0) (4 * dp).toInt() else 0)
@@ -309,6 +319,7 @@ class UserProfileActivity : AppCompatActivity() {
             binding.btnFollowUser.visibility = View.GONE
             return
         }
+        // Comprovem si existeix el document de follow per saber l'estat actual
         db.collection("follows").document("${myUid}_${targetUserId}").get()
             .addOnSuccessListener { doc ->
                 isFollowing = doc.exists()
@@ -366,6 +377,7 @@ class UserProfileActivity : AppCompatActivity() {
                 val items = sorted.map { doc ->
                     val ts      = doc.getLong("timestamp") ?: 0L
                     val elapsed = System.currentTimeMillis() - ts
+                    // Formatem el temps transcorregut en minuts, hores o dies
                     val timeAgo = when {
                         elapsed < 3_600_000  -> "fa ${elapsed / 60_000}min"
                         elapsed < 86_400_000 -> "fa ${elapsed / 3_600_000}h"
@@ -404,7 +416,7 @@ class UserProfileActivity : AppCompatActivity() {
                         v.findViewById<TextView>(R.id.tvComments).text    = item.comments.toString()
                         v.findViewById<View>(R.id.btnFollow).visibility   = View.GONE
 
-                        // Like
+                        // Pintem la icona de like en vermell si ja l'hem donat, gris si no
                         val liked = myLikedPostIds.contains(item.id)
                         v.findViewById<ImageView>(R.id.ivLikeIcon)
                             .setColorFilter(if (liked) 0xFFE53935.toInt() else 0xFF9E9E9E.toInt())
@@ -419,7 +431,7 @@ class UserProfileActivity : AppCompatActivity() {
                                 db.collection("likes").document(likeId).set(mapOf("userId" to myUid, "postId" to item.id))
                                 db.collection("posts").document(item.id).update("likes", FieldValue.increment(1))
                                 myLikedPostIds.add(item.id); item.likes++
-                                // Notificació
+                                // Enviem notificació al propietari del post si no és el propi usuari
                                 if (item.userId != myUid) {
                                     db.collection("users").document(myUid).get().addOnSuccessListener { d ->
                                         val myUser = d.getString("username") ?: "usuari"
@@ -434,12 +446,10 @@ class UserProfileActivity : AppCompatActivity() {
                             notifyItemChanged(position)
                         }
 
-                        // Comentar
                         v.findViewById<View>(R.id.btnComment).setOnClickListener {
                             showCommentDialog(item.id, item.userId)
                         }
 
-                        // Clic al workout
                         v.findViewById<View>(R.id.tvWorkoutName).setOnClickListener {
                             val intent = Intent(v.context, WorkoutDetailActivity::class.java)
                             intent.putExtra("postId", item.id)
@@ -471,6 +481,7 @@ class UserProfileActivity : AppCompatActivity() {
         rvComments.layoutManager = LinearLayoutManager(this)
         rvComments.adapter = commentsAdapter
 
+        // Escoltador en temps real per actualitzar els comentaris sense recarregar
         val listener = db.collection("posts").document(postId)
             .collection("comments").orderBy("timestamp", Query.Direction.ASCENDING)
             .addSnapshotListener { snap, _ ->
@@ -484,6 +495,7 @@ class UserProfileActivity : AppCompatActivity() {
 
         val dialog = AlertDialog.Builder(this, R.style.FitTrackDialog)
             .setView(dialogView)
+            // Eliminem l'escoltador quan es tanca el diàleg per evitar fuites de memòria
             .setOnDismissListener { listener.remove() }
             .create()
 
@@ -497,7 +509,7 @@ class UserProfileActivity : AppCompatActivity() {
                     .add(mapOf("userId" to myUid, "username" to username, "text" to text, "timestamp" to System.currentTimeMillis()))
                 db.collection("posts").document(postId).update("comments", FieldValue.increment(1))
                 etComment.text?.clear()
-                // Notificació al propietari
+                // Notificació al propietari si el comentari no és del mateix usuari
                 if (postOwnerId != myUid) {
                     db.collection("notifications").document(postOwnerId)
                         .collection("items").add(mapOf(
@@ -526,6 +538,7 @@ class UserProfileActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
+    // Formata un número llarg en format llegible (K per milers, M per milions)
     private fun formatCount(n: Long): String = when {
         n >= 1_000_000 -> "${"%.1f".format(n / 1_000_000f)}M"
         n >= 1_000     -> "${"%.1f".format(n / 1_000f)}K"

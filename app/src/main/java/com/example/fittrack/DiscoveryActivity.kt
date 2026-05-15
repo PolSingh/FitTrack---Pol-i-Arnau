@@ -22,15 +22,17 @@ class DiscoveryActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnContinue.setOnClickListener {
-            // Marca l'onboarding com a completat a Firestore
             val uid = auth.currentUser?.uid
             if (uid != null) {
+                // Marquem l'onboarding com a completat a Firestore amb SetOptions.merge()
+                // per no sobreescriure els altres camps que ja té el document
                 db.collection("users").document(uid)
                     .set(mapOf("onboardingCompleted" to true), SetOptions.merge())
                     .addOnSuccessListener { Log.d("DiscoveryActivity", "onboardingCompleted saved") }
                     .addOnFailureListener { Log.e("DiscoveryActivity", "Error: ${it.message}") }
             }
-            // Navegar directament a Home amb el back stack net
+            // Anem a HomeActivity i esborrem tot el back stack perquè l'usuari
+            // no pugui tornar enrere a l'onboarding prement el botó "enrere"
             startActivity(Intent(this, HomeActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             })

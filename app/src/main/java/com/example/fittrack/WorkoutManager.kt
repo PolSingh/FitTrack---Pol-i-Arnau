@@ -16,6 +16,7 @@ object WorkoutManager {
     var exercises   = mutableListOf<WorkoutExercise>()
     var routineId: String? = null
 
+    // Inicia l'entrenament si no n'hi ha cap d'actiu i guarda el temps d'inici
     fun start(name: String, exs: MutableList<WorkoutExercise>, rId: String? = null) {
         if (!isActive) {
             isActive    = true
@@ -26,6 +27,7 @@ object WorkoutManager {
         routineId   = rId
     }
 
+    // Descarta l'entrenament i reinicia totes les variables a l'estat inicial
     fun discard() {
         isActive    = false
         exercises   = mutableListOf()
@@ -36,6 +38,7 @@ object WorkoutManager {
     fun elapsedSeconds(): Long =
         if (isActive) (System.currentTimeMillis() - startTimeMs) / 1000L else 0L
 
+    // Formata el temps transcorregut en format llegible (hores, minuts i segons)
     fun formatElapsed(): String {
         val e = elapsedSeconds()
         val h = e / 3600; val m = (e % 3600) / 60; val s = e % 60
