@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_back" android:background="@color/ft_bg" android:tint="@color/ft_text"
+            android:contentDescription="Enrere" android:layout_marginEnd="12dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Mesures" android:textColor="@color/ft_text" android:textSize="20sp" android:textStyle="bold"/>
+        <ImageButton android:id="@+id/btnAddMeasure" android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_add_box" android:background="@color/ft_bg" android:tint="@color/ft_accent"
+            android:contentDescription="Afegir"/>
+    </LinearLayout>
+
+    <!-- Pes actual -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingBottom="12dp"
+        android:gravity="center_vertical">
+        <TextView android:id="@+id/tvCurrentWeight" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="— kg" android:textColor="@color/ft_text"
+            android:textSize="28sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvCurrentDate" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textColor="@color/ft_accent" android:textSize="14sp"/>
+    </LinearLayout>
+
+    <!-- Historial -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Historial de Pes Corporal" android:textColor="@color/ft_muted"
+        android:textSize="12sp" android:paddingHorizontal="16dp" android:layout_marginBottom="8dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMeasurements"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingHorizontal="8dp"/>
+</LinearLayout>

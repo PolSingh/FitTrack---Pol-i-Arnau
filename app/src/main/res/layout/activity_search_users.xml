@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_back" android:background="@color/ft_bg"
+            android:tint="@color/ft_text" android:contentDescription="Enrere"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" style="@style/FitTrack.TextInput"
+            android:layout_marginHorizontal="8dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:hint="Buscar usuaris..." android:textColor="@color/ft_text"
+                android:inputType="text" android:imeOptions="actionSearch"
+                android:singleLine="true"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <!-- Resultats -->
+    <TextView android:id="@+id/tvSearchHint"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Escriu el nom d'usuari per buscar"
+        android:textColor="@color/ft_muted" android:textSize="14sp"
+        android:gravity="center" android:padding="32dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvResults"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+</LinearLayout>

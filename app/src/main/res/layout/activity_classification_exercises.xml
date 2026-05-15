@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_back" android:background="@android:color/transparent"
+            android:tint="@color/ft_text" android:contentDescription="Enrere" android:layout_marginEnd="12dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Ejercicios de clasificación"
+            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Search -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@color/ft_card"
+        android:layout_marginHorizontal="16dp" android:layout_marginBottom="8dp"
+        android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_search" android:tint="@color/ft_muted"
+            android:contentDescription="Cerca" android:layout_marginEnd="8dp"/>
+        <EditText android:id="@+id/etSearch"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:hint="Buscar ejercicio" android:textColor="@color/ft_text"
+            android:textColorHint="@color/ft_muted" android:textSize="14sp"
+            android:background="@android:color/transparent"
+            android:inputType="text" android:imeOptions="actionSearch"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:paddingBottom="16dp"/>
+
+</LinearLayout>

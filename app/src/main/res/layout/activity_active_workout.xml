@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <!-- Header: ↓ | Workout name | ⏱ | Terminar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="12dp">
+
+        <!-- ↓ Minimitzar -->
+        <ImageButton android:id="@+id/btnDown"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_arrow_down"
+            android:background="@android:color/transparent"
+            android:tint="@color/ft_text"
+            android:contentDescription="Minimitzar"/>
+
+        <!-- Nom de l'entrenament -->
+        <TextView android:id="@+id/tvWorkoutTitle"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Entreno"
+            android:textColor="@color/ft_text" android:textSize="17sp"
+            android:textStyle="bold" android:layout_marginHorizontal="4dp"/>
+
+        <!-- ⏱ Temporizador de descans -->
+        <ImageButton android:id="@+id/btnTimer"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_timer"
+            android:background="@android:color/transparent"
+            android:tint="@color/ft_text"
+            android:contentDescription="Temporizador" android:layout_marginEnd="4dp"/>
+
+        <!-- Terminar -->
+        <Button android:id="@+id/btnFinish"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="Terminar"
+            android:backgroundTint="@color/ft_accent" android:textColor="@color/white"
+            android:textSize="13sp" style="@style/Widget.MaterialComponents.Button"/>
+    </LinearLayout>
+
+    <!-- Stats bar: Durada | Volum | Sèries -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:background="@color/ft_card">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Durada" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvTimerSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0min 0s" android:textColor="@color/ft_accent"
+                android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Volum" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvVolume"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0 kg" android:textColor="@color/ft_text"
+                android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Sèries" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+            <TextView android:id="@+id/tvSets"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0" android:textColor="@color/ft_text"
+                android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Empty state -->
+    <LinearLayout android:id="@+id/emptyState"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:visibility="visible">
+        <ImageView android:layout_width="64dp" android:layout_height="64dp"
+            android:src="@drawable/ic_nav_training" android:tint="@color/ft_muted"
+            android:alpha="0.5" android:contentDescription="Sense exercicis"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Comença el teu entrenament"
+            android:textColor="@color/ft_text" android:textSize="20sp"
+            android:textStyle="bold" android:layout_marginTop="12dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Afegeix un exercici per començar"
+            android:textColor="@color/ft_muted" android:textSize="14sp"
+            android:gravity="center" android:layout_marginTop="6dp"/>
+    </LinearLayout>
+
+    <!-- Exercise list -->
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:visibility="gone" android:clipToPadding="false" android:paddingBottom="8dp"/>
+
+    <!-- Bottom buttons -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <Button android:id="@+id/btnAddExercise"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="+ Afegir Exercici"
+            style="@style/FitTrack.Button.Primary" android:layout_marginBottom="8dp"/>
+        <Button android:id="@+id/btnDiscard"
+            android:layout_width="match_parent" android:layout_height="44dp"
+            android:text="Descartar Entreno"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:textColor="@color/ft_accent"/>
+    </LinearLayout>
+
+</LinearLayout>

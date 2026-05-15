@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="68dp"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingHorizontal="16dp" android:foreground="?attr/selectableItemBackground">
+
+    <TextView android:id="@+id/tvResultAvatar"
+        android:layout_width="44dp" android:layout_height="44dp"
+        android:text="U" android:textColor="@color/white" android:textSize="18sp"
+        android:textStyle="bold" android:gravity="center"
+        android:background="@drawable/bg_avatar" android:layout_marginEnd="12dp"/>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvResultUsername"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="usuari" android:textColor="@color/ft_text"
+            android:textSize="15sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvResultBio"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textColor="@color/ft_muted"
+            android:textSize="12sp" android:maxLines="1"
+            android:ellipsize="end" android:visibility="gone"/>
+    </LinearLayout>
+
+    <Button android:id="@+id/btnFollowResult"
+        android:layout_width="wrap_content" android:layout_height="34dp"
+        android:text="Seguir" style="@style/FitTrack.Button.Primary"
+        android:paddingHorizontal="16dp" android:textSize="12sp"/>
+
+</LinearLayout>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base de la app -->
+    <style name="Theme.FitTrack" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ft_accent</item>
+        <item name="colorPrimaryVariant">@color/ft_accent_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ft_card</item>
+        <item name="colorOnSecondary">@color/ft_text</item>
+        <item name="android:windowBackground">@color/ft_bg</item>
+        <item name="android:statusBarColor">@color/ft_bg</item>
+        <item name="android:navigationBarColor">@color/ft_bg</item>
+        <item name="android:textColor">@color/ft_text</item>
+    </style>
+
+    <!-- Botón primario (rojo FitTrack) -->
+    <style name="FitTrack.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="backgroundTint">@color/ft_accent</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Botón secundario (gris oscuro) -->
+    <style name="FitTrack.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="strokeColor">@color/ft_card2</item>
+        <item name="android:textColor">@color/ft_muted</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- Input de texto estilo dark -->
+    <style name="FitTrack.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/ft_card</item>
+        <item name="boxStrokeColor">@color/ft_card2</item>
+        <item name="hintTextColor">@color/ft_muted</item>
+        <item name="android:textColorHint">@color/ft_muted</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Chip estilo FitTrack -->
+    <style name="FitTrack.Chip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:textColor">@color/ft_text</item>
+        <item name="chipBackgroundColor">@color/ft_card</item>
+        <item name="chipStrokeColor">@color/ft_card2</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="checkedIconTint">@color/white</item>
+        <item name="chipMinHeight">48dp</item>
+    </style>
+
+    <!-- Dialog estilo dark FitTrack -->
+    <style name="FitTrackDialog" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
+        <item name="colorPrimary">@color/ft_accent</item>
+        <item name="android:background">@color/ft_card</item>
+        <item name="android:textColor">@color/ft_text</item>
+        <item name="android:textColorPrimary">@color/ft_text</item>
+        <item name="android:textColorSecondary">@color/ft_text</item>
+        <item name="colorSurface">@color/ft_card</item>
+        <item name="colorOnSurface">@color/ft_text</item>
+    </style>
+
+</resources>

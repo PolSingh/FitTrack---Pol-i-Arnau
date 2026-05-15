@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/ft_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingHorizontal="16dp">
+            <TextView android:id="@+id/tvUsernameHeader" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="usuari" android:textColor="@color/ft_text"
+                android:textSize="22sp" android:textStyle="bold"/>
+            <ImageButton android:id="@+id/btnEdit" android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_edit" android:background="@color/ft_bg"
+                android:tint="@color/ft_text" android:contentDescription="Editar" android:layout_marginEnd="4dp"/>
+            <ImageButton android:id="@+id/btnShare" android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_upload" android:background="@color/ft_bg"
+                android:tint="@color/ft_text" android:contentDescription="Compartir" android:layout_marginEnd="4dp"/>
+            <ImageButton android:id="@+id/btnSettings" android:layout_width="36dp" android:layout_height="36dp"
+                android:src="@drawable/ic_settings" android:background="@color/ft_bg"
+                android:tint="@color/ft_text" android:contentDescription="Configuració"/>
+        </LinearLayout>
+
+        <!-- Avatar + Stats -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingHorizontal="16dp" android:paddingBottom="16dp">
+            <FrameLayout android:layout_width="80dp" android:layout_height="80dp" android:layout_marginEnd="16dp">
+                <TextView android:id="@+id/tvAvatar" android:layout_width="80dp" android:layout_height="80dp"
+                    android:text="U" android:textColor="@color/white" android:textSize="32sp"
+                    android:textStyle="bold" android:gravity="center" android:background="@drawable/bg_avatar"/>
+                <ImageView android:id="@+id/ivProfilePhoto" android:layout_width="80dp" android:layout_height="80dp"
+                    android:scaleType="centerCrop" android:visibility="gone"/>
+            </FrameLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp">
+                    <TextView android:id="@+id/tvUsernameMain" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="usuari" android:textColor="@color/ft_text" android:textSize="17sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvPlanBadge" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="PRO"
+                        android:textColor="@color/ft_bg" android:textSize="10sp" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_pro" android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp" android:visibility="gone"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Entrens" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+                        <TextView android:id="@+id/tvWorkoutCount" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/layoutFollowers" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                        android:foreground="?attr/selectableItemBackground">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Seguidors" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+                        <TextView android:id="@+id/tvFollowers" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/layoutFollowing" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                        android:foreground="?attr/selectableItemBackground">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Seguint" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+                        <TextView android:id="@+id/tvFollowing" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Biografia -->
+        <TextView android:id="@+id/tvBio"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="" android:textColor="@color/ft_muted" android:textSize="14sp"
+            android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="12dp"
+            android:visibility="gone"/>
+
+        <!-- ─── INDICADOR + SELECTOR PERÍODE ─── -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="6dp">
+            <!-- Valor + canvi -->
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/tvChartValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0 kg" android:textColor="@color/ft_text"
+                    android:textSize="20sp" android:textStyle="bold" android:layout_marginEnd="8dp"/>
+                <TextView android:id="@+id/tvChartChange"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="fa 2 setmanes" android:textColor="@color/ft_muted" android:textSize="13sp"/>
+            </LinearLayout>
+            <!-- Selector període -->
+            <TextView android:id="@+id/tvPeriodSelector"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Últims 3 mesos ▾" android:textColor="@color/ft_accent"
+                android:textSize="13sp" android:padding="4dp"/>
+        </LinearLayout>
+
+        <!-- ─── GRÀFIC AMB EIX Y ─── -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="140dp"
+            android:orientation="horizontal"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp">
+            <!-- Eix Y -->
+            <LinearLayout android:id="@+id/containerYAxis"
+                android:layout_width="36dp" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="top">
+                <TextView android:id="@+id/tvYMax"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="1k kg" android:textColor="@color/ft_muted" android:textSize="9sp"/>
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+                <TextView android:id="@+id/tvYMin"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0k kg" android:textColor="@color/ft_muted" android:textSize="9sp"
+                    android:layout_marginBottom="4dp"/>
+            </LinearLayout>
+            <!-- Barres -->
+            <LinearLayout android:id="@+id/containerChart"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:orientation="horizontal"
+                android:gravity="bottom" android:paddingBottom="4dp"/>
+        </LinearLayout>
+
+        <!-- Eix X (dates) -->
+        <LinearLayout android:id="@+id/containerChartLabels"
+            android:layout_width="match_parent" android:layout_height="18dp"
+            android:orientation="horizontal"
+            android:paddingStart="48dp" android:paddingEnd="12dp"/>
+
+        <!-- ─── TABS (sota el gràfic) ─── -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp" android:paddingTop="10dp" android:paddingBottom="16dp">
+            <TextView android:id="@+id/tabDuration" android:layout_width="wrap_content" android:layout_height="34dp"
+                android:text="Duració" android:textSize="13sp" android:textStyle="bold"
+                android:textColor="@color/ft_text" android:gravity="center"
+                android:background="@drawable/bg_tab_inactive" android:paddingHorizontal="16dp"
+                android:layout_marginEnd="8dp"/>
+            <TextView android:id="@+id/tabVolume" android:layout_width="wrap_content" android:layout_height="34dp"
+                android:text="Volum" android:textSize="13sp" android:textColor="@color/white"
+                android:gravity="center" android:background="@drawable/bg_tab_active"
+                android:paddingHorizontal="16dp" android:layout_marginEnd="8dp"/>
+            <TextView android:id="@+id/tabReps" android:layout_width="wrap_content" android:layout_height="34dp"
+                android:text="Repeticions" android:textSize="13sp" android:textColor="@color/ft_text"
+                android:gravity="center" android:background="@drawable/bg_tab_inactive"
+                android:paddingHorizontal="16dp"/>
+        </LinearLayout>
+
+        <!-- Info Grid -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Informació" android:textColor="@color/ft_muted" android:textSize="13sp"
+            android:paddingHorizontal="16dp" android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingHorizontal="16dp" android:layout_marginBottom="8dp">
+            <androidx.cardview.widget.CardView android:id="@+id/cardStats"
+                android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+                android:layout_marginEnd="8dp" app:cardBackgroundColor="@color/ft_card"
+                app:cardCornerRadius="10dp" app:cardElevation="0dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="horizontal" android:padding="8dp">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_nav_training" android:tint="@color/ft_text"
+                        android:layout_marginEnd="6dp" android:contentDescription="Stats"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Estadístiques" android:textColor="@color/ft_text" android:textSize="13sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:id="@+id/cardExercises"
+                android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="10dp" app:cardElevation="0dp"
+                android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="horizontal" android:padding="8dp">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_nav_training" android:tint="@color/ft_text"
+                        android:layout_marginEnd="6dp" android:contentDescription="Exercicis"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Exercicis" android:textColor="@color/ft_text" android:textSize="13sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingHorizontal="16dp" android:layout_marginBottom="16dp">
+            <androidx.cardview.widget.CardView android:id="@+id/cardMedidas"
+                android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+                android:layout_marginEnd="8dp" app:cardBackgroundColor="@color/ft_card"
+                app:cardCornerRadius="10dp" app:cardElevation="0dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="horizontal" android:padding="8dp">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_nav_profile" android:tint="@color/ft_text"
+                        android:layout_marginEnd="6dp" android:contentDescription="Mesures"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Mesures" android:textColor="@color/ft_text" android:textSize="13sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:id="@+id/cardCalendario"
+                android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="10dp" app:cardElevation="0dp"
+                android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="horizontal" android:padding="8dp">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_bell" android:tint="@color/ft_text"
+                        android:layout_marginEnd="6dp" android:contentDescription="Calendari"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Calendari" android:textColor="@color/ft_text" android:textSize="13sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <!-- Entrenamientos -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Entrenaments" android:textColor="@color/ft_muted" android:textSize="13sp"
+            android:paddingHorizontal="16dp" android:layout_marginBottom="8dp"/>
+        <androidx.cardview.widget.CardView android:id="@+id/emptyWorkouts"
+            android:layout_width="match_parent" android:layout_height="90dp"
+            android:layout_marginHorizontal="16dp" android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="12dp" app:cardElevation="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                    android:src="@drawable/ic_nav_training" android:tint="@color/ft_muted"
+                    android:alpha="0.5" android:contentDescription="Buit"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="No hi ha entrenaments" android:textColor="@color/ft_muted"
+                    android:textSize="13sp" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <TextView android:id="@+id/tvStartTracking" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Comença a registrar aquí"
+            android:textColor="@color/ft_accent" android:textSize="14sp"
+            android:gravity="center" android:layout_marginBottom="12dp"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvWorkouts"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp" android:layout_marginBottom="24dp"
+            android:nestedScrollingEnabled="false" android:visibility="gone"/>
+
+        <!-- Hidden views for ProfileFragment compat -->
+        <TextView android:id="@+id/tvStatWorkouts" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+        <TextView android:id="@+id/tvStatVolume"   android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+        <TextView android:id="@+id/tvStatSets"     android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    </LinearLayout>
+</ScrollView>

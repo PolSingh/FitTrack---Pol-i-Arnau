@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Entrenament" android:textColor="@color/ft_text"
+            android:textSize="22sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PRO" android:textColor="@color/ft_bg"
+            android:textSize="11sp" android:textStyle="bold"
+            android:background="@drawable/bg_badge_pro"
+            android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+    </LinearLayout>
+
+    <!-- Contingut principal (pes a 1 per deixar lloc a la mini bar) -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <androidx.cardview.widget.CardView android:id="@+id/btnStartEmpty"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="12dp"
+                app:cardElevation="0dp" android:layout_marginBottom="24dp"
+                android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="+" android:textColor="@color/ft_text"
+                        android:textSize="22sp" android:layout_marginEnd="12dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Iniciar Entrenament Buit"
+                        android:textColor="@color/ft_text" android:textSize="16sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Rutines" android:textColor="@color/ft_text"
+                    android:textSize="18sp" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="16dp">
+                <androidx.cardview.widget.CardView android:id="@+id/btnNewRoutine"
+                    android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp" android:foreground="?attr/selectableItemBackground">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:gravity="center" android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_add_box" android:tint="@color/ft_text"
+                            android:layout_marginEnd="8dp" android:contentDescription="Nova Rutina"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Nova Rutina" android:textColor="@color/ft_text"
+                            android:textSize="14sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView android:id="@+id/btnExplore"
+                    android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+                    app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp" android:foreground="?attr/selectableItemBackground">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:gravity="center" android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_search" android:tint="@color/ft_text"
+                            android:layout_marginEnd="8dp" android:contentDescription="Explorar"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Explorar" android:textColor="@color/ft_text"
+                            android:textSize="14sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <TextView android:id="@+id/tvRoutinesHeader"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="▼  Les meves rutines (0)"
+                android:textColor="@color/ft_muted" android:textSize="13sp"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout android:id="@+id/emptyRoutines"
+                android:layout_width="match_parent" android:layout_height="100dp"
+                android:orientation="vertical" android:gravity="center"
+                android:background="@drawable/bg_card_dark" android:layout_marginBottom="8dp">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                    android:src="@drawable/ic_nav_training" android:tint="@color/ft_muted"
+                    android:alpha="0.5" android:contentDescription="Sense rutines"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Encara no tens rutines"
+                    android:textColor="@color/ft_muted" android:textSize="13sp" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/containerRoutines"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone"/>
+
+            <View android:layout_width="match_parent" android:layout_height="24dp"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ─── Mini barra d'entrenament actiu ─────────────────────── -->
+    <LinearLayout android:id="@+id/miniWorkoutBar"
+        android:layout_width="match_parent" android:layout_height="68dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@color/ft_card2"
+        android:paddingHorizontal="12dp"
+        android:visibility="gone">
+
+        <!-- ↑ Expandir -->
+        <ImageButton android:id="@+id/btnExpandWorkout"
+            android:layout_width="44dp" android:layout_height="44dp"
+            android:src="@drawable/ic_arrow_up"
+            android:background="@drawable/bg_circle_dark"
+            android:tint="@color/ft_text"
+            android:contentDescription="Expandir"/>
+
+        <!-- Info: puntet verd + nom + timer + primer exercici -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:paddingHorizontal="12dp">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:layout_width="8dp" android:layout_height="8dp"
+                    android:background="@drawable/bg_dot_green"
+                    android:layout_marginEnd="6dp"/>
+                <TextView android:id="@+id/tvMiniWorkoutName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Entrenament 0min 0s"
+                    android:textColor="@color/ft_text" android:textSize="13sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvMiniExerciseName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Exercici" android:textColor="@color/ft_muted" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <!-- 🗑 Descartar -->
+        <ImageButton android:id="@+id/btnDiscardMini"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_delete"
+            android:background="@drawable/bg_circle_red"
+            android:tint="@color/white"
+            android:contentDescription="Descartar entrenament"/>
+    </LinearLayout>
+
+</LinearLayout>

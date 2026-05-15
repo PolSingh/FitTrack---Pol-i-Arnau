@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <Button android:id="@+id/btnCancel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Cancel·lar" style="@style/Widget.MaterialComponents.Button.TextButton" android:textColor="@color/ft_accent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Afegir Exercici" android:textColor="@color/ft_text" android:textSize="17sp"
+            android:textStyle="bold" android:gravity="center"/>
+        <View android:layout_width="80dp" android:layout_height="1dp"/>
+    </LinearLayout>
+    <EditText android:id="@+id/etSearch" android:layout_width="match_parent" android:layout_height="48dp"
+        android:hint="🔍  Buscar exercici" android:textColorHint="@color/ft_muted" android:textColor="@color/ft_text"
+        android:background="@drawable/bg_card_dark" android:paddingHorizontal="16dp"
+        android:layout_marginHorizontal="16dp" android:layout_marginBottom="12dp" android:inputType="text"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="16dp" android:layout_marginBottom="8dp">
+        <Button android:id="@+id/btnFilterEquipment" android:layout_width="0dp" android:layout_height="36dp"
+            android:layout_weight="1" android:text="Tot Equipament" android:textSize="12sp"
+            android:layout_marginEnd="8dp" style="@style/FitTrack.Button.Secondary"/>
+        <Button android:id="@+id/btnFilterMuscle" android:layout_width="0dp" android:layout_height="36dp"
+            android:layout_weight="1" android:text="Tots Músculs" android:textSize="12sp"
+            style="@style/FitTrack.Button.Secondary"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Exercicis populars" android:textColor="@color/ft_muted" android:textSize="13sp"
+        android:paddingHorizontal="16dp" android:layout_marginBottom="4dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

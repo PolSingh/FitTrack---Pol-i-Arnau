@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ft_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="32dp">
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_back"
+                android:background="@color/ft_bg"
+                android:tint="@color/ft_text"
+                android:contentDescription="Enrere"
+                android:layout_marginEnd="12dp"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Editar perfil"
+                android:textColor="@color/ft_text"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Guardar"
+                style="@style/FitTrack.Button.Primary"
+                android:paddingHorizontal="20dp"/>
+        </LinearLayout>
+
+        <!-- Foto de perfil -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="32dp">
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="100dp">
+                <ImageView
+                    android:id="@+id/ivProfilePhoto"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"/>
+                <TextView
+                    android:id="@+id/tvAvatarEdit"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:text="U"
+                    android:textColor="@color/white"
+                    android:textSize="36sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_avatar"/>
+            </FrameLayout>
+            <Button
+                android:id="@+id/btnChangePhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Canviar foto"
+                android:drawableStart="@drawable/ic_camera"
+                android:drawableTint="@color/ft_muted"
+                android:drawablePadding="8dp"
+                style="@style/FitTrack.Button.Secondary"
+                android:layout_marginTop="12dp"
+                android:paddingHorizontal="20dp"/>
+        </LinearLayout>
+
+        <!-- Nom d'usuari -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Nom d'usuari" android:textColor="@color/ft_muted"
+            android:textSize="13sp" android:layout_marginBottom="8dp"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/FitTrack.TextInput" android:layout_marginBottom="20dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etUsername"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/ft_text" android:hint="@string/username_hint"
+                android:inputType="textNoSuggestions" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Biografia -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Biografia" android:textColor="@color/ft_muted"
+            android:textSize="13sp" android:layout_marginBottom="8dp"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/FitTrack.TextInput" android:layout_marginBottom="20dp"
+            android:hint="Explica alguna cosa sobre tu...">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etBio"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/ft_text" android:inputType="textMultiLine"
+                android:minLines="3" android:maxLines="5" android:gravity="top"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Xarxa social / web -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Xarxa social o web" android:textColor="@color/ft_muted"
+            android:textSize="13sp" android:layout_marginBottom="8dp"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/FitTrack.TextInput" android:layout_marginBottom="20dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etWebsite"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/ft_text" android:hint="instagram.com/usuari"
+                android:inputType="textUri" android:maxLines="1"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Progrés de càrrega -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone"
+            android:layout_marginTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="48dp"
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="8dp">
+    <TextView android:id="@+id/tvSetNum" android:layout_width="40dp" android:layout_height="wrap_content"
+        android:text="1" android:textColor="@color/ft_muted" android:textSize="14sp" android:gravity="center"/>
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:text="-" android:textColor="@color/ft_muted" android:textSize="13sp"/>
+    <EditText android:id="@+id/etWeight" android:layout_width="72dp" android:layout_height="40dp"
+        android:hint="0" android:textColorHint="@color/ft_muted" android:textColor="@color/ft_text"
+        android:textSize="14sp" android:gravity="center" android:inputType="numberDecimal"
+        android:background="@drawable/bg_card_dark" android:layout_marginEnd="4dp"/>
+    <EditText android:id="@+id/etReps" android:layout_width="72dp" android:layout_height="40dp"
+        android:hint="0" android:textColorHint="@color/ft_muted" android:textColor="@color/ft_text"
+        android:textSize="14sp" android:gravity="center" android:inputType="number"
+        android:background="@drawable/bg_card_dark" android:layout_marginEnd="4dp"/>
+    <CheckBox android:id="@+id/cbDone" android:layout_width="36dp" android:layout_height="36dp"
+        android:buttonTint="@color/ft_accent"/>
+    <ImageButton android:id="@+id/btnDeleteSet"
+        android:layout_width="32dp" android:layout_height="32dp"
+        android:src="@drawable/ic_delete"
+        android:background="@android:color/transparent"
+        android:tint="@color/ft_muted" android:contentDescription="Eliminar sèrie"
+        android:layout_marginStart="2dp"/>
+</LinearLayout>

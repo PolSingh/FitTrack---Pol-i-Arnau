@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:layout_marginBottom="12dp">
+    
+    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+        android:foreground="?attr/selectableItemBackground">
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            
+            <!-- Imatge del programa -->
+            <FrameLayout android:layout_width="120dp" android:layout_height="120dp"
+                android:background="@color/white">
+                <TextView android:id="@+id/tvProgramImageText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:layout_marginStart="12dp"
+                    android:text="PUSH\nPULL\nLEGS" android:textColor="@color/ft_accent"
+                    android:textStyle="italic|bold" android:textSize="20sp" android:lineSpacingExtra="-4dp"/>
+                <ImageView android:id="@+id/ivProgramIcon"
+                    android:layout_width="60dp" android:layout_height="60dp"
+                    android:layout_gravity="bottom|end" android:layout_margin="8dp"
+                    android:src="@drawable/ic_nav_training" android:tint="@color/ft_bg"/>
+            </FrameLayout>
+
+            <!-- Textos a la dreta -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                
+                <TextView android:id="@+id/tvProgramName" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Principiante Empuje/Tirón/Piernas" android:textColor="@color/ft_text"
+                    android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="16dp"/>
+                
+                <TextView android:id="@+id/tvRoutines" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="3 routines" android:textColor="@color/ft_muted" android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

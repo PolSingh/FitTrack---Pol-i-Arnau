@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_back" android:background="@android:color/transparent"
+            android:tint="@color/ft_text" android:contentDescription="Enrere" android:layout_marginEnd="12dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Ejercicios principales"
+            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Selector de periode -->
+    <LinearLayout android:id="@+id/btnPeriod"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center"
+        android:background="@color/ft_card" android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        android:foreground="?attr/selectableItemBackground">
+        <TextView android:id="@+id/tvPeriodLabel"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Últims 30 dies" android:textColor="@color/ft_text"
+            android:textSize="15sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="  ▾" android:textColor="@color/ft_text" android:textSize="14sp"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:paddingBottom="16dp"/>
+
+</LinearLayout>

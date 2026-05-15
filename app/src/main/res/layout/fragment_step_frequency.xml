@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvDaysValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="3 dies/setmana"
+        android:textSize="22sp"/>
+
+    <SeekBar
+        android:id="@+id/seekBarDays"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="5"/>
+
+    <Button
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="59dp"
+        android:layout_marginTop="20dp"
+        android:text="Continuar" />
+</LinearLayout>

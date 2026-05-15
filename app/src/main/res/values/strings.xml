@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitTrack</string>
+    <string name="username_hint">el_teu_usuari</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="save">Guardar</string>
+    <string name="section_training">Entrenament</string>
+</resources>

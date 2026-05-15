@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:layout_marginBottom="2dp">
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/ft_card" app:cardCornerRadius="0dp" app:cardElevation="0dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingTop="14dp" android:paddingBottom="4dp"
+            android:paddingHorizontal="16dp">
+
+            <!-- Header: Avatar + Username + temps + Seguir -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp">
+
+                    <TextView android:id="@+id/tvAvatar"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:text="U" android:textColor="@color/white"
+                        android:textSize="16sp" android:textStyle="bold"
+                        android:gravity="center" android:background="@drawable/bg_avatar"/>
+
+                    <ImageView android:id="@+id/ivAvatarPhoto"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"/>
+                </FrameLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvUsername"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="usuari" android:textColor="@color/ft_text"
+                        android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvTimeAgo"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="fa 2h" android:textColor="@color/ft_muted" android:textSize="11sp"/>
+                </LinearLayout>
+
+                <!-- Botó Seguir amb amplada fixada per evitar tall -->
+                <TextView android:id="@+id/btnFollow"
+                    android:layout_width="72dp" android:layout_height="28dp"
+                    android:text="+ Seguir" android:textSize="11sp"
+                    android:textColor="@color/ft_accent" android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_tab_inactive"/>
+
+            </LinearLayout>
+
+            <!-- Nom entrenament -->
+            <TextView android:id="@+id/tvWorkoutName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Entrenament" android:textColor="@color/ft_text"
+                android:textSize="16sp" android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Foto del post (si n'hi ha) -->
+            <ImageView android:id="@+id/ivPostPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:layout_marginBottom="10dp"
+                android:visibility="gone"
+                android:contentDescription="Foto de l'entrenament"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="TEMPS" android:textColor="@color/ft_muted"
+                        android:textSize="10sp" android:letterSpacing="0.08"/>
+                    <TextView android:id="@+id/tvDuration"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="@color/ft_text" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="VOLUM" android:textColor="@color/ft_muted"
+                        android:textSize="10sp" android:letterSpacing="0.08"/>
+                    <TextView android:id="@+id/tvVolume"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="@color/ft_text" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="RÈCORDS" android:textColor="@color/ft_muted"
+                        android:textSize="10sp" android:letterSpacing="0.08"/>
+                    <TextView android:id="@+id/tvRecords"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="" android:textColor="@color/ft_gold" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/ft_card2" android:layout_marginBottom="2dp"/>
+
+            <!-- Botons accions: Like / Comentari / Compartir -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                android:orientation="horizontal">
+
+                <LinearLayout android:id="@+id/btnLike"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:orientation="horizontal" android:gravity="center"
+                    android:foreground="?attr/selectableItemBackground">
+                    <ImageView android:id="@+id/ivLikeIcon"
+                        android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_heart" android:tint="@color/ft_muted"
+                        android:layout_marginEnd="5dp" android:contentDescription="Like"/>
+                    <TextView android:id="@+id/tvLikes"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="@color/ft_muted" android:textSize="13sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/btnComment"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:orientation="horizontal" android:gravity="center"
+                    android:foreground="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_comment" android:tint="@color/ft_muted"
+                        android:layout_marginEnd="5dp" android:contentDescription="Comentari"/>
+                    <TextView android:id="@+id/tvComments"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="@color/ft_muted" android:textSize="13sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/btnSharePost"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center"
+                    android:foreground="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_upload" android:tint="@color/ft_muted"
+                        android:contentDescription="Compartir"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

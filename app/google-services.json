@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "19256900017",
+    "project_id": "fittrack1-6deb1",
+    "storage_bucket": "fittrack1-6deb1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19256900017:android:6a61a852056e56c9402590",
+        "android_client_info": {
+          "package_name": "com.example.fittrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcfdGo-Q9MBhc4Bm75C1F9DqdiwgZdhxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19256900017:android:5168073f77e906b8402590",
+        "android_client_info": {
+          "package_name": "com.fittrack.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcfdGo-Q9MBhc4Bm75C1F9DqdiwgZdhxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

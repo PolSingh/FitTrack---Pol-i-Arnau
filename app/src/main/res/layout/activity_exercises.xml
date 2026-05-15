@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <!-- Toolbar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_back" android:background="@android:color/transparent"
+            android:tint="@color/ft_text" android:contentDescription="Enrere" android:layout_marginEnd="8dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Exercicis" android:textColor="@color/ft_text"
+            android:textSize="20sp" android:textStyle="bold"/>
+        <Button android:id="@+id/btnCreate"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="Crear" android:textColor="@color/ft_accent"
+            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+    </LinearLayout>
+
+    <!-- Barra de cerca -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@color/ft_card" android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="10dp" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_search" android:tint="@color/ft_muted"
+            android:layout_marginEnd="8dp" android:contentDescription=""/>
+        <EditText android:id="@+id/etSearch"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:hint="Buscar exercici" android:textColor="@color/ft_text"
+            android:textColorHint="@color/ft_muted" android:textSize="14sp"
+            android:background="@android:color/transparent"
+            android:inputType="text" android:imeOptions="actionSearch"/>
+    </LinearLayout>
+
+    <!-- Filtres -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="16dp"
+        android:layout_marginBottom="8dp">
+        <Button android:id="@+id/btnFilterEquipment"
+            android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1"
+            android:text="Tot l'Equipament" android:textSize="12sp"
+            android:backgroundTint="@color/ft_card" android:textColor="@color/ft_text"
+            style="@style/Widget.MaterialComponents.Button" android:layout_marginEnd="8dp"/>
+        <Button android:id="@+id/btnFilterMuscle"
+            android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1"
+            android:text="Tots els Músculs" android:textSize="12sp"
+            android:backgroundTint="@color/ft_card" android:textColor="@color/ft_text"
+            style="@style/Widget.MaterialComponents.Button"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:paddingBottom="16dp"/>
+
+</LinearLayout>

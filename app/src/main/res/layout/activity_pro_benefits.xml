@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/ft_bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:text="FitTrack PRO"
+        android:textSize="26sp"
+        android:textColor="@color/ft_accent"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:text="✔ Rutines personalitzades\n✔ Progrés avançat\n✔ Sense anuncis\n✔ Consells intel·ligents"
+        android:textColor="@color/ft_text"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/btnUpgrade"
+        android:text="Fer-me PRO"
+        style="@style/FitTrack.Button.Primary"
+        android:layout_marginTop="24dp"/>
+
+    <Button
+        android:id="@+id/btnContinueFree"
+        android:text="Continuar gratis"
+        style="@style/FitTrack.Button.Secondary"
+        android:layout_marginTop="12dp"/>
+
+</LinearLayout>

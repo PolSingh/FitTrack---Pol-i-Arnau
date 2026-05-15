@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="14dp" android:background="@color/ft_bg"
+    android:foreground="?attr/selectableItemBackground">
+
+    <!-- Punt no llegit -->
+    <View android:id="@+id/viewUnread"
+        android:layout_width="8dp" android:layout_height="8dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_unread_dot"/>
+
+    <!-- Avatar lletra -->
+    <TextView android:id="@+id/tvNotifAvatar"
+        android:layout_width="42dp" android:layout_height="42dp"
+        android:text="U" android:textColor="@color/white" android:textSize="18sp"
+        android:textStyle="bold" android:gravity="center"
+        android:background="@drawable/bg_avatar"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Text -->
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvNotifText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Notificació" android:textColor="@color/ft_text" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvNotifTime"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ara" android:textColor="@color/ft_muted" android:textSize="12sp"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@color/ft_card"
+    android:paddingBottom="24dp">
+
+    <!-- Handle bar -->
+    <View android:layout_width="40dp" android:layout_height="4dp"
+        android:layout_gravity="center_horizontal" android:layout_marginTop="10dp" android:layout_marginBottom="8dp"
+        android:background="@color/ft_muted" android:alpha="0.4"/>
+
+    <!-- Header: config + title -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/btnTimerSettings"
+            android:layout_width="32dp" android:layout_height="32dp"
+            android:src="@drawable/ic_settings" android:background="@android:color/transparent"
+            android:tint="@color/ft_muted" android:contentDescription="Configuració"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Reloj" android:textColor="@color/ft_text"
+            android:textSize="17sp" android:textStyle="bold" android:gravity="center"/>
+        <View android:layout_width="32dp" android:layout_height="32dp"/>
+    </LinearLayout>
+
+    <!-- Tabs: Temporizador / Cronómetro -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="24dp" android:layout_marginBottom="8dp"
+        android:background="@color/ft_card2">
+        <Button android:id="@+id/tabTimerMode"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:text="Temporizador" android:textSize="13sp"
+            android:backgroundTint="@color/ft_accent" android:textColor="@color/white"
+            style="@style/Widget.MaterialComponents.Button" android:layout_marginEnd="4dp"/>
+        <Button android:id="@+id/tabStopwatchMode"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:text="Cronómetro" android:textSize="13sp"
+            android:backgroundTint="@color/ft_card2" android:textColor="@color/ft_muted"
+            style="@style/Widget.MaterialComponents.Button"/>
+    </LinearLayout>
+
+    <!-- Circular timer container -->
+    <FrameLayout android:layout_width="220dp" android:layout_height="220dp"
+        android:layout_gravity="center_horizontal" android:layout_marginTop="8dp">
+
+        <com.fittrack.app.ui.home.CircularTimerView
+            android:id="@+id/circularTimer"
+            android:layout_width="match_parent" android:layout_height="match_parent"/>
+
+        <TextView android:id="@+id/tvTimerDisplay"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:text="01:00" android:textColor="@color/ft_text"
+            android:textSize="52sp" android:textStyle="bold"
+            android:gravity="center"/>
+    </FrameLayout>
+
+    <!-- -15s / +15s (only visible in Temporizador mode) -->
+    <LinearLayout android:id="@+id/rowAdjust"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center"
+        android:layout_marginTop="8dp" android:layout_marginBottom="4dp">
+        <Button android:id="@+id/btnMinus15"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="-15s" android:textColor="@color/ft_accent"
+            android:backgroundTint="@color/ft_card2"
+            style="@style/Widget.MaterialComponents.Button" android:layout_marginEnd="32dp"/>
+        <Button android:id="@+id/btnPlus15"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="+15s" android:textColor="@color/ft_accent"
+            android:backgroundTint="@color/ft_card2"
+            style="@style/Widget.MaterialComponents.Button"/>
+    </LinearLayout>
+
+    <!-- Empezar / Aturar -->
+    <Button android:id="@+id/btnStartTimer"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Empezar" android:textColor="@color/white"
+        android:backgroundTint="@color/ft_accent"
+        android:layout_marginHorizontal="24dp" android:layout_marginTop="8dp"
+        style="@style/Widget.MaterialComponents.Button"/>
+
+</LinearLayout>

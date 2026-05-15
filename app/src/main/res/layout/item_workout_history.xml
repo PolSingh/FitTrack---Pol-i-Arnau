@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="0dp" android:paddingVertical="4dp"
+    android:background="@color/ft_bg"
+    android:foreground="?attr/selectableItemBackground">
+
+    <!-- Fila superior: avatar + usuari/data + ··· -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:paddingTop="12dp">
+
+        <!-- Avatar cercle -->
+        <TextView android:id="@+id/tvWorkoutAvatar"
+            android:layout_width="42dp" android:layout_height="42dp"
+            android:text="U" android:textColor="@color/white"
+            android:textSize="18sp" android:textStyle="bold" android:gravity="center"
+            android:background="@drawable/bg_avatar" android:layout_marginEnd="10dp"/>
+
+        <!-- Nom + data -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvWorkoutUsername"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="usuari" android:textColor="@color/ft_text"
+                android:textSize="14sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvWorkoutDate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="01 Jan 2025" android:textColor="@color/ft_muted"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <!-- Botó ··· -->
+        <ImageButton android:id="@+id/btnWorkoutMore"
+            android:layout_width="32dp" android:layout_height="32dp"
+            android:src="@drawable/ic_more_vert"
+            android:background="@android:color/transparent"
+            android:tint="@color/ft_muted"
+            android:contentDescription="Més opcions"/>
+    </LinearLayout>
+
+    <!-- Nom de l'entrenament -->
+    <TextView android:id="@+id/tvWorkoutName"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Entrenament" android:textColor="@color/ft_text"
+        android:textSize="18sp" android:textStyle="bold"
+        android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="4dp"/>
+
+    <!-- Temps · Volum -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingBottom="12dp">
+        <TextView android:id="@+id/tvWorkoutTime"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Temps" android:textColor="@color/ft_muted"
+            android:textSize="12sp" android:layout_marginEnd="16dp"/>
+        <TextView android:id="@+id/tvWorkoutStats"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Volum" android:textColor="@color/ft_muted" android:textSize="12sp"/>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="@color/ft_card2" android:layout_marginHorizontal="16dp"/>
+
+</LinearLayout>

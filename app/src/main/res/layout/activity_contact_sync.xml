@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@color/ft_bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView android:layout_width="72dp" android:layout_height="72dp"
+        android:src="@drawable/ic_people" android:tint="@color/ft_accent"
+        android:layout_marginBottom="20dp" android:contentDescription="Contactes"/>
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Troba els teus amics"
+        android:textColor="@color/ft_text" android:textSize="24sp" android:textStyle="bold"
+        android:gravity="center" android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="FitTrack pot sincronitzar els teus contactes (per número de telèfon) per trobar amics que ja usen l'app i suggerir-te-ls com a seguidors."
+        android:textColor="@color/ft_muted" android:textSize="14sp"
+        android:gravity="center" android:paddingHorizontal="24dp"
+        android:layout_marginBottom="36dp"/>
+
+    <Button
+        android:id="@+id/btnSyncYes"
+        android:layout_width="280dp" android:layout_height="50dp"
+        android:text="Sincronitzar contactes"
+        style="@style/FitTrack.Button.Primary"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnSyncSkip"
+        android:layout_width="280dp" android:layout_height="50dp"
+        android:text="Saltar per ara"
+        style="@style/FitTrack.Button.Secondary"/>
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Pots canviar-ho en qualsevol moment des de la configuració."
+        android:textColor="@color/ft_muted" android:textSize="11sp"
+        android:gravity="center" android:layout_marginTop="20dp"
+        android:paddingHorizontal="32dp"/>
+
+</LinearLayout>

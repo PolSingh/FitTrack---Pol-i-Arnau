@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ft_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FitTrack"
+            android:textColor="@color/ft_accent"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tria el pla perfecte per a tu"
+            android:textColor="@color/ft_text"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:layout_marginBottom="6dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="7 dies de prova gratuïta en tots els plans de pagament"
+            android:textColor="@color/ft_success"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- ── PLAN ELITE ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_elite"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="👑  ELITE"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MÉS POPULAR"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_badge_popular"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="19,99€ / mes"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✓  Programa totalment personalitzat per IA\n✓  Entrenador virtual adaptatiu\n✓  Estadístiques avançades i gràfiques\n✓  Sense anuncis\n✓  Historial complet d'entrenaments\n✓  Reptes i objectius exclusius\n✓  Notificacions intel·ligents\n✓  Suport prioritari"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:lineSpacingMultiplier="1.6"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- BOTÓ ELITE — botó real, no CardView -->
+            <Button
+                android:id="@+id/btnElite"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Comença prova gratuïta  →"
+                android:textColor="@color/ft_accent"
+                android:textStyle="bold"
+                android:backgroundTint="@color/white"
+                style="@style/Widget.MaterialComponents.Button"/>
+
+        </LinearLayout>
+
+        <!-- ── PLAN PRO ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡  PRO"
+                android:textColor="@color/ft_text"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="9,99€ / mes"
+                android:textColor="@color/ft_text"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✓  Rutines personalitzades\n✓  Sense anuncis\n✓  Progrés i estadístiques\n✓  Notificacions personalitzades\n✗  Sense entrenador virtual IA\n✗  Sense reptes exclusius"
+                android:textColor="@color/ft_muted"
+                android:textSize="14sp"
+                android:lineSpacingMultiplier="1.6"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnPro"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Provar PRO gratis 7 dies"
+                style="@style/FitTrack.Button.Secondary"/>
+
+        </LinearLayout>
+
+        <!-- ── PLAN GRATIS ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="20dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🆓  GRATIS"
+                android:textColor="@color/ft_muted"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0€ per sempre"
+                android:textColor="@color/ft_muted"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✓  Registre bàsic d'entrenaments\n✓  Rutines bàsiques\n✗  Anuncis\n✗  Sense personalització IA\n✗  Estadístiques limitades"
+                android:textColor="@color/ft_muted"
+                android:textSize="13sp"
+                android:lineSpacingMultiplier="1.6"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnFree"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="Continuar sense subscripció"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:textColor="@color/ft_muted"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel·la en qualsevol moment · Sense compromís"
+            android:textColor="@color/ft_muted"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

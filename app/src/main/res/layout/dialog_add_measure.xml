@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="16dp" android:background="@color/ft_card">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Pes corporal (kg)" android:textColor="@color/ft_muted"
+        android:textSize="13sp" android:layout_marginBottom="8dp"/>
+    <EditText android:id="@+id/etWeight" android:layout_width="match_parent" android:layout_height="52dp"
+        android:hint="76.5" android:textColorHint="@color/ft_muted" android:textColor="@color/ft_text"
+        android:inputType="numberDecimal" android:background="@drawable/bg_input"
+        android:paddingHorizontal="12dp" android:textSize="18sp"/>
+</LinearLayout>

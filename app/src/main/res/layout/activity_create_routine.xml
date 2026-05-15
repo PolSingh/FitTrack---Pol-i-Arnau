@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <Button android:id="@+id/btnCancel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Cancel·lar" style="@style/Widget.MaterialComponents.Button.TextButton" android:textColor="@color/ft_accent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Crear Rutina" android:textColor="@color/ft_text" android:textSize="17sp"
+            android:textStyle="bold" android:gravity="center"/>
+        <Button android:id="@+id/btnSave" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Guardar" android:backgroundTint="@color/ft_card" android:textColor="@color/ft_text"
+            style="@style/Widget.MaterialComponents.Button"/>
+    </LinearLayout>
+    <EditText android:id="@+id/etRoutineName" android:layout_width="match_parent" android:layout_height="52dp"
+        android:hint="Títol de la Rutina" android:textColor="@color/ft_text" android:textColorHint="@color/ft_muted"
+        android:textSize="20sp" android:background="@android:color/transparent"
+        android:paddingHorizontal="16dp" android:inputType="text"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/ft_card2"/>
+    <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:visibility="visible">
+        <ImageView android:layout_width="56dp" android:layout_height="56dp"
+            android:src="@drawable/ic_nav_training" android:tint="@color/ft_muted"
+            android:alpha="0.4" android:contentDescription="Sense exercicis"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Afegeix exercicis a la teva rutina"
+            android:textColor="@color/ft_muted" android:textSize="14sp" android:gravity="center"
+            android:layout_marginTop="12dp" android:paddingHorizontal="32dp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExercises"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:visibility="gone" android:nestedScrollingEnabled="false"/>
+    <Button android:id="@+id/btnAddExercise" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Afegir exercici" style="@style/FitTrack.Button.Primary" android:layout_margin="16dp"/>
+</LinearLayout>

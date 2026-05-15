@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/ft_bg">
+
+    <!-- Toolbar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_back" android:background="@color/ft_bg"
+            android:tint="@color/ft_text" android:contentDescription="Enrere"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Notificacions"
+            android:textColor="@color/ft_text" android:textSize="18sp" android:textStyle="bold"
+            android:layout_marginStart="8dp"/>
+        <TextView android:id="@+id/btnMarkAll"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Marcar tot" android:textColor="@color/ft_accent"
+            android:textSize="13sp" android:padding="8dp"/>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/ft_card2"/>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvNotifications"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingVertical="8dp"/>
+
+    <LinearLayout android:id="@+id/emptyNotifications"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:orientation="vertical" android:visibility="gone">
+        <ImageView android:layout_width="56dp" android:layout_height="56dp"
+            android:src="@drawable/ic_bell" android:tint="@color/ft_muted"
+            android:alpha="0.4" android:contentDescription="Sense notificacions"
+            android:layout_marginBottom="12dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Encara no hi ha notificacions"
+            android:textColor="@color/ft_muted" android:textSize="15sp"/>
+    </LinearLayout>
+
+</LinearLayout>
